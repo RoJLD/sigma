@@ -1,0 +1,199 @@
+{
+  "schema": "sigma.parts/v0",
+  "name": "sigma",
+  "about": "The typed half of Sigma's public catalogue: what neither the engine's own catalogue nor the module registry holds. Parts and their states, each part's labels, the installer of each available part, the part's own commands, the channels and the five public presets. Read by catalogue/produce.py; never read by the page or the Manager, which read catalogue.json.",
+  "parts": [
+    {
+      "id": "brain",
+      "number": 1,
+      "of": "profile",
+      "state": "available",
+      "distribution": "base",
+      "platforms": ["windows", "linux"],
+      "labels": {
+        "fr": {"name": "Le Cerveau", "short": "cerveau", "role": "Des règles, une mémoire et un backlog pour vos agents de code.", "now": "S'installe aujourd'hui, par son propre installeur."},
+        "en": {"name": "The Brain", "short": "brain", "role": "Rules, memory and a backlog for your coding agents.", "now": "Installs today, by its own installer."}
+      }
+    },
+    {
+      "id": "hub",
+      "number": 2,
+      "of": "profile",
+      "state": "preparation",
+      "platforms": ["windows"],
+      "labels": {
+        "fr": {"name": "Le Hub", "short": "hub", "role": "Le catalogue et le lanceur de vos apps.", "now": "Pas encore empaqueté : rien à installer."},
+        "en": {"name": "The Hub", "short": "hub", "role": "The catalogue and launcher of your apps.", "now": "Not packaged yet: nothing to install."}
+      }
+    },
+    {
+      "id": "apps",
+      "number": 3,
+      "of": "profile",
+      "state": "preparation",
+      "platforms": ["web"],
+      "labels": {
+        "fr": {"name": "Les apps", "short": "apps", "role": "De petits outils pour le foyer et les journées.", "now": "Aucune n'est encore publiée."},
+        "en": {"name": "The apps", "short": "apps", "role": "Small tools for the home and the day.", "now": "None is published yet."}
+      }
+    },
+    {
+      "id": "mesh",
+      "number": 4,
+      "of": "machine",
+      "state": "planned",
+      "platforms": ["windows", "linux"],
+      "labels": {
+        "fr": {"name": "Le Maillage", "short": "maillage", "role": "Un réseau chiffré entre vos machines.", "now": "Prévu. D'ici là chaque machine s'installe seule."},
+        "en": {"name": "The Mesh", "short": "mesh", "role": "An encrypted network between your machines.", "now": "Planned. Until then each machine installs alone."}
+      }
+    },
+    {
+      "id": "lab",
+      "of": "machine",
+      "state": "private",
+      "platforms": [],
+      "labels": {
+        "fr": {"name": "Le Labo", "short": "labo", "role": "Une grappe privée, pour essayer.", "now": "Il ne se télécharge pas."},
+        "en": {"name": "The Lab", "short": "lab", "role": "A private cluster, for trying things.", "now": "It is not for download."}
+      }
+    }
+  ],
+  "install": {
+    "base": {
+      "repo": "https://github.com/RoJLD/brain.git",
+      "dir": "brain",
+      "cwd": "{dir}/packages/brain/installer",
+      "home": {"env": "BRAIN_HOME", "default": "{home}/.brain"},
+      "needs": [
+        {"tool": "git", "winget": "Git.Git", "packages": {"apt-get": ["git"], "dnf": ["git"], "apk": ["git"]}},
+        {"tool": "python", "min": "3.10", "winget": "Python.Python.3.12", "packages": {"apt-get": ["python3", "python3-venv"], "dnf": ["python3"], "apk": ["python3"]}}
+      ],
+      "plan": ["{shell}", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "{dir}/packages/brain/installer/install.ps1"],
+      "apply": ["{shell}", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "{dir}/packages/brain/installer/install.ps1", "-Apply"],
+      "profiles": {"default": [], "lite": ["-Tier", "lite"]},
+      "restore_default_branch": true,
+      "bin": {"windows": "{part_home}/venv/Scripts/brain.exe", "posix": "{part_home}/venv/bin/brain"},
+      "program": ["{part_home}/venv", "{part_home}/venvs"],
+      "launcher": {"posix": "{home}/.local/bin/brain", "windows_path": "{part_home}/bin"},
+      "pinned": {"env": "BRAIN_PERSONAL", "pointer": "{part_home}/personal.json", "file": "config.json", "key": "engine.pin"},
+      "verify": {"run": ["{bin}", "--version"], "expect": "brain {version}"},
+      "first_run": {
+        "target": "{home}/my-brain",
+        "plan": ["{bin}", "init", "{target}", "--owner", "{owner}", "--preset", "{profile}"],
+        "apply": ["{bin}", "init", "{target}", "--owner", "{owner}", "--preset", "{profile}", "--apply"],
+        "team": ["--kind", "team"],
+        "then": [["git", "init", "-q"], ["git", "add", "-A"], ["git", "commit", "-q", "-m", "my brain"], ["{bin}", "check"]],
+        "needs_git_identity": true,
+        "yours": ["brain", "init", "{target}", "--owner", "{owner}", "--interactive"],
+        "connect": {
+          "plugin": "brain-core@brain",
+          "commands": [["claude", "plugin", "marketplace", "add", "{target}"], ["claude", "plugin", "install", "brain-core@brain"]]
+        },
+        "first_day": {
+          "rules": "rules",
+          "marks": "{part_home}/session-rules",
+          "python": {"windows": "{part_home}/venv/Scripts/python.exe", "posix": "{part_home}/venv/bin/python"},
+          "receives": ["{target}/plugins/brain-core/hooks/inject-rules.sh", "SessionStart"],
+          "refuses": ["{target}/plugins/brain-core/hooks/guard.sh", "shell"],
+          "refused": ["gh", "repo", "create", "{practice}", "--public"],
+          "decide": ["{bin}", "--root", "{target}", "adr", "new"],
+          "sync": ["{bin}", "--root", "{target}", "sync"],
+          "read": ["{bin}", "--root", "{target}", "adr", "show"],
+          "look": ["brain", "tui"]
+        },
+        "join": [
+          {"key": "account", "run": ["gh", "auth", "login"]},
+          {"key": "clone", "run": ["git", "clone", "<url>", "{target}"]},
+          {"key": "connect"},
+          {"key": "device", "run": ["brain", "vault", "device", "init"]},
+          {"key": "declare", "run": ["brain", "vault", "recipient", "add", "<machine>", "--kind", "device", "--age", "<age1...>", "--write"]},
+          {"key": "reseal", "run": ["brain", "vault", "reseal", "--apply"]},
+          {"key": "seat", "run": ["brain", "seat", "set", "<alias>", "--apply"]}
+        ]
+      }
+    }
+  },
+  "commands": {
+    "base": {
+      "update": ["brain", "update"],
+      "verify": ["brain", "doctor"],
+      "modules": ["brain", "mod", "list"],
+      "uninstall": ["brain", "uninstall"]
+    }
+  },
+  "guides": {
+    "base": {"rollback": "https://github.com/RoJLD/brain/blob/main/docs/release.md#rollback"}
+  },
+  "sheets": {
+    "base": {
+      "update": [
+        {"key": "see", "run": ["brain", "update", "--check"]},
+        {"key": "do", "run": ["brain", "update"]},
+        {"key": "check", "run": ["brain", "doctor"]},
+        {"key": "reopen"},
+        {"key": "elsewhere"}
+      ],
+      "uninstall": [
+        {"key": "list", "run": ["brain", "uninstall"]},
+        {"key": "remove", "run": ["brain", "uninstall", "--apply"]},
+        {"key": "clone"}
+      ],
+      "uninstall_traces": [
+        {"key": "list_all", "run": ["brain", "uninstall", "--purge"]},
+        {"key": "remove_all", "run": ["brain", "uninstall", "--purge", "--confirm-recovery", "<stores>", "--apply"]},
+        {"key": "clone"}
+      ]
+    }
+  },
+  "contact": {
+    "base": {
+      "ntfy": {"run": ["brain", "notify", "setup", "ntfy"], "names": ["BRAIN_NTFY_TOPIC"]},
+      "telegram": {"run": ["brain", "notify", "setup", "telegram"], "names": ["BRAIN_TELEGRAM_TOKEN", "BRAIN_TELEGRAM_CHAT_ID"]},
+      "mail": {"run": ["brain", "notify", "setup", "email"], "names": ["BRAIN_SMTP_USER", "BRAIN_SMTP_PASSWORD", "BRAIN_MAIL_FROM", "BRAIN_MAIL_TO"]}
+    }
+  },
+  "later": {
+    "base": [
+      {"key": "disk", "run": ["brain", "doctor"]},
+      {"key": "device", "run": ["brain", "vault", "device", "init"], "read": ["{bin}", "vault", "status", "--json"], "done": "device"},
+      {"key": "recovery", "run": ["brain", "vault", "status"], "read": ["{bin}", "vault", "status", "--json"], "done": "recovery"},
+      {"key": "channel", "run": ["brain", "notify", "status"]},
+      {"key": "signing", "run": ["ssh-keygen", "-t", "ed25519"]},
+      {"key": "seat", "run": ["brain", "seat", "set", "<alias>", "--apply"], "read": ["{bin}", "seat", "--json"], "done": "seats"},
+      {"key": "person", "run": ["brain", "access", "explain"]}
+    ]
+  },
+  "channels": [
+    {"part": "brain", "today": {"fr": "une version signée de son dépôt, et son installeur", "en": "a signed release of its repository, and its installer"}, "proposed": {"fr": "l'index de paquets Python, sous un nom à choisir", "en": "the Python package index, under a name to choose"}},
+    {"part": "hub", "today": null, "proposed": {"fr": "un installeur signé", "en": "a signed installer"}},
+    {"part": "apps", "today": null, "proposed": {"fr": "une page à ouvrir dans le navigateur, puis le magasin d'applications du système", "en": "a page to open in the browser, then the system's app store"}},
+    {"part": "mesh", "today": null, "proposed": {"fr": "un binaire signé par système", "en": "one signed binary per system"}}
+  ],
+  "presets": [
+    {
+      "id": "home-desk", "number": 1, "parts": ["hub", "apps"], "parts_with_agents": [],
+      "labels": {"fr": {"name": "Bureau personnel", "description": "De petites apps pour chez moi et mes journées"}, "en": {"name": "Home desk", "description": "Small apps for my home and my days"}}
+    },
+    {
+      "id": "agent-pilot", "number": 2, "parts": [], "parts_with_agents": ["brain"], "without_agents": "home-desk",
+      "labels": {"fr": {"name": "Pilote d'agents", "description": "Piloter des agents de code avec des règles et une mémoire"}, "en": {"name": "Agent pilot", "description": "Piloting coding agents with rules and a memory"}}
+    },
+    {
+      "id": "workshop", "number": 3, "parts": ["hub"], "parts_with_agents": ["brain"],
+      "labels": {"fr": {"name": "Atelier", "description": "Construire mes propres apps sur un socle commun"}, "en": {"name": "Workshop", "description": "Building my own apps on a common base"}}
+    },
+    {
+      "id": "homelab", "number": 4, "parts": ["mesh"], "parts_with_agents": ["brain"],
+      "labels": {"fr": {"name": "Homelab", "description": "Faire tourner mes machines : un homelab, quelques serveurs"}, "en": {"name": "Homelab", "description": "Running my own machines: a homelab, a few servers"}}
+    },
+    {
+      "id": "small-team", "number": 5, "parts": ["mesh"], "parts_with_agents": ["brain"], "team": true,
+      "labels": {"fr": {"name": "Petite équipe", "description": "Une équipe qui partage ses agents et ses décisions"}, "en": {"name": "Small team", "description": "A team that shares its agents and decisions"}}
+    }
+  ],
+  "rules": {
+    "several_machines_add": ["mesh"],
+    "order": ["brain", "hub", "apps", "mesh", "lab"]
+  }
+}

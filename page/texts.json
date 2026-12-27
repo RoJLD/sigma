@@ -1,0 +1,73 @@
+{
+  "about": "What the page says and the catalogue does not hold, each text as [French, English]. Read by build.py. A part's name, role and state come from the catalogue, never from here.",
+  "states": {
+    "available": ["disponible", "available", "se télécharge aujourd'hui", "can be downloaded today"],
+    "preparation": ["en préparation", "in preparation", "existe chez ses auteurs ; rien à télécharger pour l'instant", "exists on its authors' machines; nothing to download yet"],
+    "planned": ["prévu", "planned", "annoncé, pas encore distribuable", "announced, not distributable yet"],
+    "private": ["privé", "private", "ne sera pas distribué", "will not be distributed"]
+  },
+  "parts": {
+    "brain": {
+      "detail": ["Une commande, <code>brain</code>. Elle met vos règles dans chaque session d'agent, tient le backlog comme un graphe, enregistre vos décisions et refuse ce que vous avez interdit. Tout se lit dans des fichiers et dans git, sans dépenser un token.", "One command, <code>brain</code>. It puts your rules into every agent session, keeps the backlog as a graph, records your decisions and refuses what you have forbidden. Everything is read from files and git, without spending a token."],
+      "meta": [["version {{version}}", "version {{version}}"], ["Windows et Linux ; macOS à la main", "Windows and Linux; macOS by hand"], ["code lisible, licence BUSL 1.1", "readable code, BUSL 1.1 licence"]]
+    },
+    "hub": {
+      "detail": ["Une page d'accueil, une fiche par app et un bouton Ouvrir. Il range et lance les apps, et fournit le kit sur lequel elles sont construites. Les apps marchent aussi sans lui.", "A home page, a sheet per app and an Open button. It sorts and launches the apps, and provides the kit they are built on. The apps also work without it."],
+      "meta": [["Windows d'abord", "Windows first"], ["pas encore empaqueté", "not packaged yet"]]
+    },
+    "apps": {
+      "detail": ["L'arrosage, le plan du logement, les listes de souhaits, la concentration, la veille. Chaque app a sa page et son stockage. La page s'ouvrira d'abord ; un serveur ne viendra que si l'app en a besoin.", "Plant watering, the home's plan, wish lists, focus, a feed of what you follow. Each app has its page and its storage. The page will open first; a server will come only if the app needs one."],
+      "meta": [["aucune publiée pour l'instant", "none published yet"]]
+    },
+    "mesh": {
+      "detail": ["Un agent par machine, une identité par nœud, un inventaire lisible par les autres briques. Il transporte ; il ne décide rien.", "One agent per machine, one identity per node, an inventory the other parts can read. It carries; it decides nothing."],
+      "meta": [["un seul binaire", "a single binary"], ["licence ouverte prévue", "open licence planned"]]
+    },
+    "lab": {
+      "detail": ["Certaines idées y sont essayées avant d'entrer dans les autres briques.", "Some ideas are tried there before they enter the other parts."],
+      "meta": [["non distribué", "not distributed"]]
+    }
+  },
+  "preset_order": ["agent-pilot", "small-team", "workshop", "homelab", "home-desk"],
+  "questions": [
+    {"id": "preset", "q": ["Qu'est-ce qui vous amène ?", "What brings you here?"]},
+    {"id": "agents", "q": ["Pilotez-vous des agents d'IA ?", "Do you pilot AI agents?"], "o": [["cloud", "Oui, les modèles en ligne me vont", "Yes, online models are fine"], ["local", "Oui, avec des modèles locaux seulement", "Yes, with local models only"], ["none", "Non", "No"]]},
+    {"id": "machines", "q": ["Sur combien de machines ?", "On how many machines?"], "o": [["one", "Un seul PC", "One PC"], ["some", "Plusieurs PC", "Several PCs"], ["server", "Des PC et un serveur ou une grappe", "PCs and a server or a cluster"]]}
+  ],
+  "result": {
+    "start": ["Votre point de départ", "Your starting point"],
+    "empty": ["Rien à installer aujourd'hui pour cette somme.", "Nothing to install today for this sum."],
+    "install": ["Installer le Cerveau", "Install the Brain"],
+    "left": ["Hors de cette somme, à ajouter quand vous voulez :", "Not in this sum, to add whenever you like:"],
+    "no_agents": ["Le Cerveau pilote des agents d'IA. Sans agents il n'a rien à piloter : il ne fait pas partie de votre somme.", "The Brain pilots AI agents. With no agents it has nothing to pilot: it is not in your sum."],
+    "local": ["Le Cerveau lit des fichiers et git, jamais un modèle. Le modèle qui parle à vos agents reste votre choix, local compris.", "The Brain reads files and git, never a model. The model your agents talk to stays your choice, local ones included."],
+    "team": ["Pour une équipe, la commande d'installation ci-dessous ajoute --kind team.", "For a team, the install command below adds --kind team."],
+    "copy": ["copier", "copy"], "copied": ["copié", "copied"], "select": ["sélectionnez le texte", "select the text"]
+  },
+  "flow": [
+    ["Qui vous êtes", "Who you are", "un point de départ", "a starting point"],
+    ["Votre machine", "Your machine", "ce qui s'y trouve", "what is on it"],
+    ["Ajuster", "Adjust", "brique par brique", "part by part"],
+    ["Le plan", "The plan", "rien n'est écrit", "nothing written"],
+    ["Appliquer", "Apply", "sur votre oui", "on your yes"]
+  ],
+  "ask": ["Lis la documentation du Cerveau à la version {{version}} :\n{{read}}\n\nPuis réponds à mes questions : ce que c'est, si cela me convient, comment l'installer sur ma machine. Cite le fichier d'où vient chaque réponse, et dis-le quand la documentation ne répond pas.", "Read the Brain's documentation at version {{version}}:\n{{read}}\n\nThen answer my questions: what it is, whether it fits me, how to install it on my machine. Name the file each answer comes from, and say so when the documentation does not answer."],
+  "ask_reads": ["README.md", "docs/install.md", "packages/brain/docs/concepts.md"],
+  "docs": [
+    ["Installer de zéro", "Install from zero", "D'une machine nue à un cerveau qui marche.", "From a bare machine to a working brain.", "docs/install.md"],
+    ["Les notions", "Concepts", "Ce qu'est un cerveau, ses magasins, ses règles, ses niveaux.", "What a brain is, its stores, its rules, its levels.", "packages/brain/docs/concepts.md"],
+    ["La référence", "Reference", "Les domaines et leurs commandes, générés depuis le code.", "The domains and their commands, generated from the code.", "docs/reference/README.md"],
+    ["La sécurité", "Security", "Les gardes, les classes de données, le coffre.", "The guards, the data classes, the vault.", "docs/reference/domains/security.md"]
+  ],
+  "community": [
+    ["Le code", "The code", "Le dépôt public du Cerveau : sources, versions, tickets.", "The Brain's public repository: source, releases, issues.", "{{repo}}"],
+    ["Discuter", "Talk", "Les questions et les retours d'usage, dans les discussions du dépôt public.", "Questions and field reports, in the public repository's discussions.", "{{repo}}/discussions"],
+    ["Contribuer", "Contribute", "Le guide de contribution du dépôt.", "The repository's contribution guide.", "CONTRIBUTING.md"],
+    ["Partager une app", "Share an app", "Une étagère Communauté dans le Hub, avec trois niveaux : vérifié, non vérifié, risqué.", "A Community shelf in the Hub, with three tiers: verified, unverified, risky.", ""]
+  ],
+  "os": {
+    "windows": ["L'installeur affiche son plan, puis applique. L'assistant pose trois écrans et n'écrit rien avant votre accord.", "The installer prints its plan, then applies. The wizard asks three screens and writes nothing before you agree."],
+    "linux": ["À la main, sans PowerShell. Le même installeur que sous Windows marche aussi, sous PowerShell 7.", "By hand, without PowerShell. The same installer as on Windows also works, under PowerShell 7."],
+    "macos": ["À la main : pas d'installeur ni de planificateur pour l'instant. Python 3.10 ou plus récent et Git doivent être là.", "By hand: no installer and no scheduler yet. Python 3.10 or later and Git must be there."]
+  }
+}

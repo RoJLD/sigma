@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[[Sigma, vos outils et votre IA chez vous||Sigma, your tools and AI at home]]</title>
+<meta name="claude:search" content="[[La page d’accueil de Sigma, un ensemble de briques qui tournent chacune seule et s’additionnent. Elle dit pour qui c’est, montre chaque brique et son état, pose trois questions et donne les commandes d’installation du Cerveau. Composée comme une page de mathématiques autour du signe somme. Aussi : page de présentation, landing page.||The landing page of Sigma, a set of parts that each run alone and add up. It says who it is for, shows each part and its state, asks three questions and gives the commands that install the Brain. Set like a page of mathematics around the sum sign. Also: a home page, a product page.]]">
+<meta name="description" content="[[Des briques qui tournent chacune seule et qui s’additionnent. La première, le Cerveau, donne à vos agents de code des règles, une mémoire et un backlog.||Parts that each run alone and add up. The first, the Brain, gives your coding agents rules, a memory and a backlog.]]">
+<!-- preview --><meta name="robots" content="noindex, nofollow">
+<!-- /preview --><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%232238C9'/%3E%3Cpath d='M23 9V7H9l8 9-8 9h14v-2' fill='none' stroke='%23fff' stroke-width='2.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="page.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">[[Aller au contenu||Skip to content]]</a>
+<!-- preview --><div class="ribbon"><div class="wrap">[[<b>Aperçu.</b> Cette page n’est pas publiée. Sigma est un nom de travail.||<b>Preview.</b> This page is not published. Sigma is a working name.]]</div></div>
+<!-- /preview --><nav class="top" aria-label="Sigma"><div class="wrap">
+  <a class="brand" href="#top"><i>Σ</i> <span>Sigma</span></a>
+  <div class="links">
+    <a class="l" href="#for">[[Pour qui||Who for]]</a>
+    <a class="l" href="#bricks">[[Briques||Parts]]</a>
+    <a class="l" href="#tour">[[Visite||Tour]]</a>
+    <a class="l" href="#config">[[Votre somme||Your sum]]</a>
+    <a class="l" href="#install">[[Installer||Install]]</a>
+    <a class="l" href="#docs">Docs</a>
+    <a class="l" href="#community">[[Communauté||Community]]</a>
+  </div>
+  <span class="seg" role="group" aria-label="[[Langue||Language]]"><a href="index.html" lang="fr" hreflang="fr"{{current:fr}}>FR</a><a href="en.html" lang="en" hreflang="en"{{current:en}}>EN</a></span>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <h1>[[Vos outils et votre IA, sur vos machines, même les anciennes. <small>Ouverts, réglables, remplaçables.</small>||Your tools and your AI, on your machines, even the old ones. <small>Open, tunable, replaceable.</small>]]</h1>
+    <p class="lede">[[Sigma, ce sont des briques qui tournent chacune seule et qui s’additionnent. Une s’installe aujourd’hui : le Cerveau, qui donne à vos agents de code des règles, une mémoire et un backlog, dans des fichiers à vous.||Sigma is a set of parts that each run alone and add up. One installs today: the Brain, which gives your coding agents rules, a memory and a backlog, in files of your own.]]</p>
+    <div class="cta">
+      <a class="btn primary" href="#config">[[Composer ma somme||Build my sum]]</a>
+      <a class="btn" href="#install">[[Installer le Cerveau||Install the Brain]]</a>
+    </div>
+    <div class="tally" id="tally">{{tally}}</div>
+  </div>
+  <div class="formula">
+    <div class="bigsum" aria-hidden="true"><span class="lim">5</span><span class="s">Σ</span><span class="lim">i = 1</span></div>
+    <ul class="terms" id="terms">{{terms}}</ul>
+  </div>
+</div></header>
+
+<main id="main">
+<section id="for"><div class="wrap">
+  <div class="sec-head">
+    <h2>[[D’abord pour ceux qui pilotent des agents de code.||First for people who pilot coding agents.]]</h2>
+    <p>[[Un seul public peut être servi aujourd’hui, parce qu’une seule brique se télécharge. Les deux autres suivent leurs briques.||One audience can be served today, because one part can be downloaded. The two others follow their parts.]]</p>
+  </div>
+  <div class="who">
+    <div class="first"><span class="k">[[Aujourd’hui||Today]]</span><h3>[[Vous pilotez des agents de code||You pilot coding agents]]</h3>
+      <ul>[[<li>Vous répétez les mêmes consignes à chaque session.</li><li>Une décision prise la semaine dernière est refaite, ou défaite.</li><li>Un agent peut pousser, publier ou effacer ce qu’il ne devrait pas.</li>||<li>You repeat the same instructions in every session.</li><li>A decision made last week is made again, or undone.</li><li>An agent can push, publish or erase what it should not.</li>]]</ul>
+      <p>[[Le Cerveau met vos règles dans chaque session, garde les décisions et le backlog, et refuse ce que vous avez interdit. Seul, ou en petite équipe.||The Brain puts your rules into every session, keeps the decisions and the backlog, and refuses what you have forbidden. Alone, or in a small team.]]</p>
+      {{pill:available}}</div>
+    <div><span class="k">[[Ensuite||Next]]</span><h3>[[Vous avez deux ou trois machines||You have two or three machines]]</h3>
+      <p>[[Un PC fixe, un portable, un vieux serveur, et des modèles qui ne tiennent pas partout. Le Maillage les reliera. Il n’est pas encore là.||A desktop, a laptop, an old server, and models that do not fit everywhere. The Mesh will connect them. It is not there yet.]]</p>
+      {{pill:planned}}</div>
+    <div><span class="k">[[Et aussi||And also]]</span><h3>[[Vous voulez de petites apps à vous||You want small apps of your own]]</h3>
+      <p>[[Pour chez vous et vos journées, avec ou sans IA. Le Hub et les apps tournent chez leurs auteurs ; aucune n’est encore publiée.||For the home and the day, with or without AI. The Hub and the apps run on their authors’ machines; none is published yet.]]</p>
+      {{pill:preparation}}</div>
+  </div>
+  <p class="notfor">[[<b>Pas pour vous, pour l’instant :</b> si vous cherchez un service hébergé, un chatbot prêt à l’emploi ou un installeur sans terminal.||<b>Not for you, for now:</b> if you want a hosted service, a ready-made chatbot or an installer with no terminal.]]</p>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <div class="sec-head">
+    <h2>[[Ne rien construire deux fois.||Build nothing twice.]]</h2>
+    
+  </div>
+  <div class="why">
+    <div class="limit" aria-hidden="true">
+      <span class="op">lim<small>t → ∞</small></span>
+      <span class="op"><small>n(t)</small><span class="sg">Σ</span><small>i = 1</small></span>
+      <span>[[brique||part]]<sub>i</sub></span>
+      <span class="eq">[[= un tout||= one whole]]</span>
+    </div>
+    <div class="why-text">
+      <p>[[Nous sommes des flemmards : une installation, des réglages, un suivi, deux outils à faire parler, on en a eu marre de les refaire. Ce qui se répète devient une brique, construite une fois.||We are lazy: an install, settings, tracking, two tools to make talk, we got tired of doing them again. Whatever repeats becomes a part, built once.]]</p>
+      <p>[[Chaque brique se comprend, se règle et se remplace. Elle tourne seule chez celui qui s’en sert, et toutes convergent en une seule somme, Σ.||Each part can be understood, tuned and replaced. It runs alone on the machine of whoever uses it, and all converge into one sum, Σ.]]</p>
+      <p class="fine">[[Qui sommes-nous : un petit labo, des humains et des agents d’IA qui travaillent sous les mêmes règles.||Who we are: a small lab, humans and AI agents working under the same rules.]]</p>
+    </div>
+  </div>
+  <div class="rules gap">
+    <div><h3>[[Ouvert : ce que ça veut dire ici||Open: what it means here]]</h3>
+      <p>[[Le code se lit, se modifie et se remplace. Le Cerveau est sous BUSL 1.1 : pas « open source » au sens strict, mais chaque version le devient (Apache 2.0) quatre ans après sa sortie.||The code can be read, modified and replaced. The Brain is under BUSL 1.1: not “open source” in the strict sense, but each version becomes so (Apache 2.0) four years after its release.]]</p></div>
+    <div><h3>[[Chaque brique tourne seule||Each part runs alone]]</h3>
+      <p>[[Aucune n’en exige une autre. En brancher deux est un choix que vous faites plus tard.||None requires another. Connecting two is a choice you make later.]]</p></div>
+    <div><h3>[[Un plan, puis on applique||A plan, then an apply]]</h3>
+      <p>[[Une installation montre d’abord ce qu’elle va faire, et n’écrit rien avant votre oui.||An install first shows what it will do, and writes nothing before your yes.]]</p></div>
+    <div><h3>[[Vos données restent chez vous||Your data stays with you]]</h3>
+      <p>[[Le Cerveau, ce sont des fichiers et du git sur vos machines, sans compte ni télémétrie. Il ne lui faut ni carte graphique ni serveur.||The Brain is files and git on your machines, with no account and no telemetry. It needs neither a graphics card nor a server.]]</p></div>
+  </div>
+</div></section>
+
+<section id="bricks"><div class="wrap">
+  <div class="sec-head">
+    <h2>[[Cinq briques, et où en est chacune.||Five parts, and where each one stands.]]</h2>
+    <p>[[Une seule se télécharge aujourd’hui. Les autres arrivent une par une ; la page le dit sans détour.||One can be downloaded today. The others arrive one by one; the page says so plainly.]]</p>
+  </div>
+  <ul class="legend" id="legend">{{legend}}</ul>
+  <div class="ledger" id="ledger">{{ledger}}</div>
+</div></section>
+
+<section id="tour"><div class="wrap">
+  <div class="sec-head">
+    <h2>[[Passer d’une app à l’autre.||Moving from one app to the next.]]</h2>
+    <p>[[Quatre écrans du Hub et des apps, qui sont en préparation. Deux sont dessinés d’après ce qui tourne, deux d’après ce qui est décidé et pas encore construit. Les données sont des exemples.||Four screens of the Hub and the apps, which are in preparation. Two are drawn after what runs, two after what is decided and not built yet. The data is sample data.]]</p>
+  </div>
+  <div class="tour">
+    <div class="tour-bar">
+      <div class="dots" id="dots" role="group" aria-label="[[Écrans||Screens]]"><button type="button">[[L’accueil||Home]]</button><button type="button">[[Une app||An app]]</button><button type="button">[[Le bus||The bus]]</button><button type="button">[[Vos autres pages||Other pages]]</button></div>
+      <button class="arrow" type="button" id="prev" aria-label="[[Précédent||Previous]]">&#8592;</button>
+      <button class="arrow" type="button" id="next" aria-label="[[Suivant||Next]]">&#8594;</button>
+    </div>
+    <div class="track" id="track" tabindex="0" role="group" aria-label="[[Visite||Tour]]">
+      <div class="slide"><div class="win"><div class="win-bar"><span>Hub ▾</span><span class="url">hub</span></div><div class="win-body"><div class="lbl">[[Les plus utilisées||Most used]]</div><div class="shelf">
+        <div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c0-9 6-15 16-16-1 10-7 16-16 16z"/><path d="M4 20l9-9"/></svg>[[Arrosage||Plants]]<small>[[2 à vérifier||2 to check]]</small></div>
+        <div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Focus<small>25 min</small></div>
+        <div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 12l6-5"/></svg>[[Veille||Feed]]<small>[[7 nouveautés||7 new]]</small></div>
+        <div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h8"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>[[Souhaits||Wishes]]<small>[[3 listes||3 lists]]</small></div>
+        </div><div class="lbl">[[Par domaine||By domain]]</div><div class="bubbles"><span class="bubble">[[Chez soi||Home]]<b>3</b></span><span class="bubble">[[Argent||Money]]<b>2</b></span><span class="bubble">[[Médias||Media]]<b>1</b></span><span class="bubble">[[Apprendre||Learning]]<b>1</b></span></div></div></div>
+        <div class="say"><h3>[[Un accueil pour toutes les apps||One home for every app]]</h3>{{pill:planned}}
+          <p>[[La première rangée montrera les apps que vous ouvrez le plus, triées d’après vos lancements, comptés sur la machine.||The first row will show the apps you open most, sorted from your launches, counted on the machine.]]</p>
+          <p>[[En dessous, des bulles par domaine, que vous rangerez à la main.||Below, bubbles by domain, which you will arrange by hand.]]</p></div></div>
+      <div class="slide"><div class="win"><div class="win-bar"><span>[[Arrosage||Plants]]</span><span class="url">[[sa propre page||its own page]]</span></div><div class="win-body"><div class="lbl">[[Tournée du jour||Today’s round]]</div>
+<div class="row"><div>Monstera<small>[[salon, arrosée il y a 9 jours||living room, watered 9 days ago]]</small></div><div class="chips"><span class="chip on">[[sec||dry]]</span><span class="chip">[[encore humide||still moist]]</span></div></div>
+<div class="row"><div>Calathea<small>[[chambre, arrosée il y a 4 jours||bedroom, watered 4 days ago]]</small></div><div class="chips"><span class="chip">[[sec||dry]]</span><span class="chip on">[[encore humide||still moist]]</span></div></div>
+<div class="row"><div>Pilea<small>[[bureau, arrosée il y a 6 jours||study, watered 6 days ago]]</small></div><div class="chips"><span class="chip">[[sec||dry]]</span><span class="chip">[[encore humide||still moist]]</span></div></div>
+</div></div>
+        <div class="say"><h3>[[Chaque app s’ouvre seule||Each app opens on its own]]</h3>{{pill:preparation}}
+          <p>[[Une app a sa page et son stockage. Ouverte depuis le Hub ou depuis un favori, c’est la même.||An app has its page and its storage. Opened from the Hub or from a bookmark, it is the same app.]]</p>
+          <p>[[Ici la tournée d’arrosage du jour : un geste par plante, et l’app apprend le rythme de chacune.||Here, the plants’ daily round: one gesture per plant, and the app learns each one’s rhythm.]]</p></div></div>
+      <div class="slide"><div class="win"><div class="win-bar"><span>[[Trois signaux||Three signals]]</span><span class="url">bus</span></div><div class="win-body bus">
+<div class="hop"><div class="node">[[Arrosage||Plants]]<small>[[la Monstera a soif||the Monstera is thirsty]]</small></div><div class="wire">[[soif||thirsty]]</div><div class="node">[[Logis||Home]]<small>[[le salon l’affiche sur le plan||the living room shows it on the plan]]</small></div></div>
+<div class="hop"><div class="node">Focus<small>[[une récompense est choisie||a reward is chosen]]</small></div><div class="wire">[[récompense||reward]]</div><div class="node">[[Souhaits||Wishes]]<small>[[coche le souhait gagné||ticks the wish you earned]]</small></div></div>
+<div class="hop"><div class="node">Focus<small>[[la session se termine||the session ends]]</small></div><div class="wire">[[fin de session||session over]]</div><div class="node">[[Logis||Home]]<small>[[lance une scène||starts a scene]]</small></div></div>
+</div></div>
+        <div class="say"><h3>[[Les apps se parlent par un bus||Apps talk through a bus]]</h3>{{pill:preparation}}
+          <p>[[Une app publie ce que les autres peuvent vouloir ; elle ne lit jamais la base d’une autre. Chaque sujet est inscrit dans un registre, avec qui l’émet et qui l’écoute.||An app publishes what others may want; it never reads another app’s database. Each topic is listed in a registry, with who emits it and who listens.]]</p>
+          <p>[[Sans bus, chaque app continue de marcher seule.||With no bus, each app keeps working alone.]]</p></div></div>
+      <div class="slide"><div class="win"><div class="win-bar"><span>Hub ▾</span><span class="url">hub</span></div><div class="win-body"><div class="menu"><div class="here"><span>[[Hub d’apps||Apps hub]]</span><small>[[ici||here]]</small></div><div><span>[[Carte de l’écosystème||Ecosystem map]]</span><small>↗</small></div><div class="down"><span>[[Carte du code||Code map]]</span><small>[[arrêtée||down]]</small></div></div></div></div>
+        <div class="say"><h3>[[Vos autres pages, à un clic||Your other pages, one click away]]</h3>{{pill:planned}}
+          <p>[[Le chevron à côté du nom listera vos autres pages : la carte de l’écosystème, la carte du code. Chacune s’ouvrira dans son onglet.||The chevron beside the name will list your other pages: the ecosystem map, the code map. Each will open in its own tab.]]</p>
+          <p>[[Une page arrêtée restera visible, grisée, avec la commande qui la démarre.||A page that is down will stay visible, greyed, with the command that starts it.]]</p></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="config"><div class="wrap">
+  <div class="sec-head">
+    <h2>[[Trois questions, votre somme.||Three questions, your sum.]]</h2>
+    <p>[[Elles disent quelles briques vous iraient, et lesquelles s’installent aujourd’hui. Vos réponses ne quittent pas la page.||They tell which parts would fit you, and which install today. Your answers never leave the page.]]</p>
+  </div>
+  <div class="quiz">
+    <form id="quiz" autocomplete="off">{{quiz}}</form>
+    <aside class="result" id="result" aria-live="polite"><p>[[Ce questionnaire a besoin de JavaScript. Sans lui, les briques et leur état sont au-dessus, l’installation est en dessous.||This questionnaire needs JavaScript. Without it, the parts and their states are above, the install is below.]]</p></aside>
+  </div>
+</div></section>
+
+<section id="install"><div class="wrap">
+  <div class="sec-head">
+    <h2>[[Une seule entrée, un plan, votre oui.||One way in, a plan, your yes.]]</h2>
+    <p>[[Le Gestionnaire est l’entrée de Sigma. Tant qu’il n’est pas publié, le Cerveau s’installe par quelques lignes de terminal.||The Manager is the way into Sigma. Until it is published, the Brain installs from a few terminal lines.]]</p>
+  </div>
+  <div class="entry">
+    <div>
+      <h3>[[Le Gestionnaire||The Manager]]</h3>
+      {{pill:preparation}}
+      <p>[[Un petit programme autonome. Au premier lancement il demande ce qui vous amène, regarde la machine, montre son plan puis installe. Relancé, il devient vos Réglages : briques, machines, profils.||A small standalone program. At first run it asks what brings you, looks at the machine, shows its plan, then installs. Run again, it becomes your Settings: parts, machines, profiles.]]</p>
+      <p>[[Sa première version existe et a été essayée sur une machine Linux nue. Elle n’est pas encore publiée. L’installation réelle sous Windows reste à essayer.||Its first version exists and was tried on a bare Linux machine. It is not published yet. The real install on Windows is still to be tried.]]</p>
+      <div class="flow" id="flow">{{flow}}</div>
+      <p class="fine">[[Sa version d’essai a aussi le code de réglage et les profils, et vous guide pour mettre à jour ou désinstaller. Le faire d’un seul geste viendra après.||Its trial version also has the setup code and profiles, and guides you through an update or an uninstall. Doing it in one gesture comes after.]]</p>
+    </div>
+    <div>
+      <h3>[[Aujourd’hui, dans un terminal||Today, in a terminal]]</h3>
+      {{pill:available}}
+      <span class="seg tabs" role="group" id="osgroup" aria-label="[[Système||System]]" hidden></span>
+{{commands}}
+      <p class="fine">[[Il faut Python 3.10 ou plus récent et Git ; sous Windows et Linux, les premières lignes les installent. <a href="https://github.com/RoJLD/brain/blob/{{tag}}/docs/install.md">Le guide complet</a> à la version {{version}}.||You need Python 3.10 or later and Git; on Windows and Linux, the first lines install them. <a href="https://github.com/RoJLD/brain/blob/{{tag}}/docs/install.md">The full guide</a> at version {{version}}.]]</p>
+    </div>
+  </div>
+
+  <div class="two gap">
+    <div>
+      <h3>[[Une machine, puis une autre||One machine, then another]]</h3>
+      <div class="nodes">
+        <div class="nodebox"><b>[[Machine 1||Machine 1]]</b>[[vos choix, votre plan||your choices, your plan]]</div>
+        <div class="link">[[code de réglage||setup code]]</div>
+        <div class="nodebox later"><b>[[Machine 2||Machine 2]]</b>[[les mêmes choix, son propre plan||the same choices, its own plan]]</div>
+      </div>
+      <p>[[Un code de six caractères portera vos choix vers la machine suivante. Il ne contient ni secret ni nom, et n’ouvre rien.||A six-character code will carry your choices to the next machine. It holds no secret and no name, and opens nothing.]]</p>
+      <p class="gap-s">{{pill:preparation}}</p>
+    </div>
+    <div>
+      <h3>[[Puis un foyer||Then a household]]</h3>
+      <p>[[Le foyer, ce sont vos machines qui se font confiance. Le Maillage le créera. Le Cerveau n’attend pas le Maillage : il voyage déjà entre vos machines par git.||A household is your machines that trust each other. The Mesh will create it. The Brain does not wait for the Mesh: it already travels between your machines through git.]]</p>
+      <p class="gap-s">{{pill:planned}}</p>
+    </div>
+  </div>
+
+  <h3 class="gap">[[La machine qu’il faut||The machine you need]]</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>[[Pour||For]]</th><th>[[Il faut||You need]]</th><th>[[Il ne faut pas||You do not need]]</th></tr></thead>
+    <tbody>
+      <tr><td>[[Le Cerveau seul||The Brain alone]]</td><td>[[Windows ou Linux, Python 3.10 ou plus récent, Git, environ 200 Mo de disque||Windows or Linux, Python 3.10 or later, Git, about 200 MB of disk]]</td><td>[[ni Docker, ni carte graphique, ni service qui tourne||no Docker, no graphics card, no running service]]</td></tr>
+      <tr><td>[[Le Cerveau et ses services||The Brain and its services]]</td><td>[[Docker et de la mémoire en plus ; l’assistant mesure la machine et ne propose que ce qu’elle tient||Docker and more memory; the wizard measures the machine and offers only what it can take]]</td><td>[[aucun compte en ligne||no online account]]</td></tr>
+      <tr><td>[[Le Hub et les apps||The Hub and the apps]]</td><td>[[un navigateur ; le reste sera dit à leur sortie||a browser; the rest will be stated when they ship]]</td><td class="no">[[pas encore connu||not known yet]]</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="gap">[[D’où vient chaque brique||Where each part comes from]]</h3>
+  <div class="tablewrap"><table id="channels">{{channels}}</table></div>
+</div></section>
+
+<section id="docs"><div class="wrap">
+  <div class="sec-head">
+    <h2>[[Lire avant, pendant, après.||Read before, during, after.]]</h2>
+    <p>[[La documentation du Cerveau, à la version {{version}}, dans son dépôt. Elle est en anglais.||The Brain’s documentation, at version {{version}}, in its repository.]]</p>
+  </div>
+  <div class="cols" id="doclist">{{doclist}}</div>
+  <div class="two gap">
+    <div>
+      <h3>[[Demandez à votre propre agent||Ask your own agent]]</h3>
+      <p>[[Cette page n’a pas de chatbot : il enverrait vos questions à un tiers. Donnez plutôt la doc à l’assistant que vous utilisez déjà, avec cette invite.||This page has no chatbot: it would send your questions to a third party. Give the docs to the assistant you already use instead, with this prompt.]]</p>
+      <p class="gap-s">[[Un fichier de contexte fait pour les agents : ||A context file made for agents: ]]{{pill:planned}}</p>
+    </div>
+    <div class="term"><button class="copy" type="button" hidden>[[copier||copy]]</button><pre id="ask" tabindex="0">{{ask}}</pre></div>
+  </div>
+</div></section>
+
+<section id="community"><div class="wrap">
+  <div class="sec-head">
+    <h2>[[Le code se lit. Venez en parler.||The code is there to read. Come and talk.]]</h2>
+    
+  </div>
+  <div class="cols" id="comlist">{{comlist}}</div>
+</div></section>
+
+<section id="roadmap"><div class="wrap">
+  <div class="sec-head">
+    <h2>[[Dans quel ordre ça arrive.||The order things arrive in.]]</h2>
+    <p>[[Aucune date promise : un ordre, et l’état de chaque étape.||No date promised: an order, and the state of each step.]]</p>
+  </div>
+  <div class="road">
+    <div><span class="k">[[Maintenant||Now]]</span>{{pill:available}}<p>[[Le Cerveau {{version}} se télécharge et s’installe depuis un terminal.||The Brain {{version}} can be downloaded and installed from a terminal.]]</p></div>
+    <div><span class="k">[[Ensuite||Next]]</span>{{pill:preparation}}<p>[[Le Gestionnaire, publié à côté de cette page et sur le même catalogue, avec le code de réglage et les profils.||The Manager, published beside this page and on the same catalogue, with the setup code and profiles.]]</p></div>
+    <div><span class="k">[[Puis||Then]]</span>{{pill:preparation}}<p>[[Les apps, une par une. Le Hub empaqueté, avec son installeur. Mise à jour et désinstallation depuis les Réglages.||The apps, one by one. The Hub packaged, with its installer. Update and uninstall from Settings.]]</p></div>
+    <div><span class="k">[[Plus tard||Later]]</span>{{pill:planned}}<p>[[Le Maillage : un foyer de plusieurs machines. Un commun où plusieurs personnes publient.||The Mesh: a household of several machines. A commons where several people publish.]]</p></div>
+  </div>
+</div></section>
+
+<section id="licence"><div class="wrap">
+  <div class="sec-head">
+    <h2>[[Ce que vous avez le droit de faire.||What you are allowed to do.]]</h2>
+    <p>[[Rien n’est à vendre aujourd’hui.||Nothing is for sale today.]]</p>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>[[Quoi||What]]</th><th>Licence</th><th>[[Prix||Price]]</th></tr></thead>
+    <tbody>
+      <tr><td>[[Le Cerveau||The Brain]]</td><td>[[BUSL 1.1. Vous l’utilisez, le modifiez et le réutilisez dans vos produits, en créditant le projet et en gardant son fichier NOTICE. L’offrir à des tiers comme service hébergé demande une licence commerciale. Chaque version passe sous Apache 2.0 quatre ans après sa sortie.||BUSL 1.1. You use it, modify it and reuse it in your own products, crediting the project and keeping its NOTICE file. Offering it to third parties as a hosted service takes a commercial licence. Each version turns Apache 2.0 four years after its release.]]</td><td>[[gratuit pour cet usage ; les conditions de la licence commerciale ne sont pas encore fixées||free for that use; the commercial licence’s terms are not set yet]]</td></tr>
+      <tr><td>[[Son moteur de graphe||Its graph engine]]</td><td>MIT</td><td>[[gratuit||free]]</td></tr>
+      <tr><td>[[Le Hub et les apps||The Hub and the apps]]</td><td>[[une licence par app, choisie à sa sortie||one licence per app, chosen when it ships]]</td><td class="no">[[pas encore fixé||not set yet]]</td></tr>
+      <tr><td>[[Le Maillage||The Mesh]]</td><td>[[licence ouverte prévue||open licence planned]]</td><td class="no">[[pas encore||not yet]]</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fine gap-s">[[Ce résumé ne remplace pas le texte :||This summary does not replace the text:]] <a href="https://github.com/RoJLD/brain/blob/{{tag}}/packages/brain/LICENSE">[[la licence du Cerveau||the Brain’s licence]]</a>.</p>
+</div></section>
+
+<section id="trust"><div class="wrap">
+  <div class="sec-head">
+    <h2>[[Ce que vous pouvez vérifier.||What you can check.]]</h2>
+    
+  </div>
+  <div class="cols">
+    <div><h3>[[Ce qui sort de votre machine||What leaves your machine]]</h3><p>[[Rien : le Cerveau lit des fichiers et git, sans compte ni télémétrie. Cette page n’appelle aucun autre site et n’enregistre pas vos réponses.||Nothing: the Brain reads files and git, with no account and no telemetry. This page calls no other site and does not store your answers.]]</p></div>
+    <div><h3>[[Des versions signées||Signed releases]]</h3><p>[[Chaque version est une étiquette git signée. Les clés publiques et la façon de vérifier sont dans <a href="{{security}}">le dépôt du Cerveau</a>. Elles viennent du même endroit que le code : comparez leurs empreintes avec une autre source, puis gardez votre copie.||Each release is a signed git tag. The public keys and how to check with them are in <a href="{{security}}">the Brain’s repository</a>. They come from the same place as the code: compare their fingerprints with another source, then keep your copy.]]</p></div>
+    <div><h3>[[Des dépendances verrouillées||Locked dependencies]]</h3><p>[[L’installeur vérifie l’empreinte de chaque fichier des dépendances et refuse un fichier inattendu. Les commandes à la main, sous Linux et macOS, ne le font pas.||The installer checks the hash of every file of the dependencies and refuses an unexpected one. The commands by hand, on Linux and macOS, do not.]]</p></div>
+    <div><h3>[[Signaler une faille||Report a vulnerability]]</h3><p>[[Jamais les détails dans un ticket public. Dites seulement que vous avez une faille à signaler : on vous ouvre un canal privé. <a href="{{security}}">La procédure</a>.||Never the details in a public issue. Say only that you have a vulnerability to report: a private channel is opened for you. <a href="{{security}}">The procedure</a>.]]</p></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="sec-head">
+    <h2>[[Les questions qui reviennent.||The questions that come back.]]</h2>
+    
+  </div>
+  <div class="faq">
+    <div><h3>[[Est-ce gratuit ?||Is it free?]]</h3><p>[[Le Cerveau, oui, pour vos projets et vos produits. Les autres briques diront leur licence en sortant.||The Brain, yes, for your own projects and products. The other parts will state their licence when they ship.]]</p></div>
+    <div><h3>[[Est-ce open source ?||Is it open source?]]</h3><p>[[Pas au sens strict pour le Cerveau : son code est public, sous BUSL 1.1, puis Apache 2.0 après quatre ans. Son moteur de graphe est sous MIT.||Not in the strict sense for the Brain: its code is public, under BUSL 1.1, then Apache 2.0 after four years. Its graph engine is under MIT.]]</p></div>
+    <div><h3>[[Faut-il de l’IA ?||Do I need AI?]]</h3><p>[[Pas pour le Hub ni pour les apps. Le Cerveau, lui, sert à piloter des agents d’IA : sans agents, vous n’en avez pas besoin.||Not for the Hub or the apps. The Brain is there to pilot AI agents: with no agents, you do not need it.]]</p></div>
+    <div><h3>[[Avec quels agents ?||With which agents?]]</h3><p>[[Ses règles et ses gardes se branchent d’abord sur Claude Code. Pour les autres, il écrit les mêmes règles dans un fichier AGENTS.md.||Its rules and guards plug into Claude Code first. For the others, it writes the same rules into an AGENTS.md file.]]</p></div>
+    <div><h3>[[Sur quels systèmes ?||On which systems?]]</h3><p>[[Le Cerveau : Windows et Linux, macOS à la main et sans planificateur. Le Hub : Windows d’abord. Les apps : un navigateur.||The Brain: Windows and Linux, macOS by hand and with no scheduler. The Hub: Windows first. The apps: a browser.]]</p></div>
+    <div><h3>[[Puis-je tout enlever ?||Can I remove it all?]]</h3><p>[[Oui. <code>brain uninstall</code> montre son plan, puis retire le programme. Vos fichiers restent, sauf si vous demandez le contraire.||Yes. <code>brain uninstall</code> shows its plan, then removes the program. Your files stay unless you ask otherwise.]]</p></div>
+    <div><h3>[[Et si le projet s’arrête ?||And if the project stops?]]</h3><p>[[Vos règles, vos décisions et votre backlog sont des fichiers texte dans votre dépôt git : ils se lisent sans Sigma.||Your rules, decisions and backlog are text files in your git repository: they can be read without Sigma.]]</p></div>
+    <div><h3>[[Quand arrivent les autres briques ?||When do the other parts arrive?]]</h3><p>[[Aucune date n’est promise. La feuille de route donne l’ordre et l’état de chacune.||No date is promised. The roadmap gives the order and the state of each.]]</p></div>
+  </div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <span>[[Sigma, nom de travail. Le Cerveau : code public (BUSL 1.1, puis Apache 2.0 après quatre ans). Polices : Hanken Grotesk, STIX Two, Spline Sans Mono (licence OFL), servies par la page.||Sigma, a working name. The Brain: public code (BUSL 1.1, then Apache 2.0 after four years). Typefaces: Hanken Grotesk, STIX Two, Spline Sans Mono (OFL), served by the page.]]</span>
+  <span class="foot-links"><a href="#roadmap">[[Feuille de route||Roadmap]]</a><a href="#licence">[[Licence et prix||Licence and price]]</a><a href="#trust">[[Confiance||Trust]]</a><a href="#faq">FAQ</a><a href="https://github.com/RoJLD/brain">GitHub</a></span>
+</div></footer>
+
+<script type="application/json" id="data">{{data}}</script>
+<script src="page.js"></script>
+</body>
+</html>

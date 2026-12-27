@@ -1,0 +1,10 @@
+{
+  "about": "What must be true before the page goes public. build.py --publish refuses while one is not done. Each is the owner's gesture or decision; setting done to true records that it happened.",
+  "waits": [
+    {"id": "offer", "what": "the engine's public offer and the page's « why » reviewed (asked for on 2026-12-26; the opinions are awaited)", "done": false},
+    {"id": "repository", "what": "the public repository of the page and the Manager open to everyone, with its licence (github.com/RoJLD/sigma, MIT, since 2026-12-27)", "done": true},
+    {"id": "licence", "what": "the licence review: the page sums up the Brain's licence", "done": false},
+    {"id": "discussions", "what": "the discussions of the Brain's public repository opened: the page links to them (open since 2026-12-24)", "done": true},
+    {"id": "security", "what": "the release keys and the security procedure published (the engine's SECURITY.md and allowed_signers, in its releases from 0.13.0), and the two texts of the Trust section rewritten", "done": true}
+  ]
+}
