@@ -235,7 +235,8 @@ def test_the_infos_are_optional_local_and_say_word_for_word_what_is_written(tmp_
     args = ("-Infos", "-InfoName", "Ada Example", "-InfoMail", "ada@example.invalid", "-InfoPhone", "+33 6 00 00 00 00",
             "-Channel", "ntfy", "-NotifyFor", "all")
     code, out, err = manager(tmp_path, *args)
-    assert code == 0 and '"mail": "ada@example.invalid"' in out and not path.exists(), out + err
+    # Windows PowerShell writes two spaces after a colon
+    assert code == 0 and '"mail": "ada@example.invalid"' in out.replace(":  ", ": ") and not path.exists(), out + err
     code, out, err = manager(tmp_path, *args, "-Apply")
     assert code == 0 and "brain notify setup ntfy" in out and "BRAIN_NTFY_TOPIC" in out, out + err
     assert json.loads(path.read_text(encoding="utf-8")) == {

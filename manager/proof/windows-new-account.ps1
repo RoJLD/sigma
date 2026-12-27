@@ -62,7 +62,11 @@ $userHome = [Environment]::GetFolderPath('UserProfile')
 $files = @('manager.ps1', 'manager.texts.json', 'catalogue.json', 'proof\windows-new-account.ps1', 'proof\lifecycle.ps1')
 
 function Stop-Refused([string]$message) { [Console]::Error.WriteLine('refused: ' + $message); exit 2 }
-function Get-Sha([string]$path) { return (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant() }
+function Get-Sha([string]$path) {
+    # Not Get-FileHash: Windows PowerShell started from PowerShell 7 looks for it among the other's modules.
+    $sha = [Security.Cryptography.SHA256]::Create()
+    try { return [BitConverter]::ToString($sha.ComputeHash([IO.File]::ReadAllBytes($path))).Replace('-', '').ToLowerInvariant() } finally { $sha.Dispose() }
+}
 foreach ($rel in $files) { if (-not (Test-Path -LiteralPath (Join-Path $trial $rel))) { Stop-Refused "$rel is not in $trial" } }
 
 # ---------------------------------------------------------------- -Stage, from the owner's account

@@ -5,6 +5,7 @@ proof/lifecycle.sh found). Run as test_sigma_manager.py runs it, with its helper
 
 import json
 import os
+import shutil
 import subprocess
 
 import pytest
@@ -13,6 +14,13 @@ from test_sigma_manager import WINDOWS, apply_args, fake, installs, log_lines, m
 
 posix_only = pytest.mark.skipif(WINDOWS, reason="on Windows the command's place is the registry's PATH, never a test's")
 assert fake     # the fixture, named by the tests that take it
+
+
+@pytest.fixture
+def no_brain_on_path(monkeypatch):
+    """A machine whose PATH finds no brain: the engine these tests need may have put its own command there."""
+    path = os.environ["PATH"].split(os.pathsep)
+    monkeypatch.setenv("PATH", os.pathsep.join(d for d in path if not shutil.which("brain", path=d)))
 
 
 def with_launcher(fake, tmp_path):
@@ -59,7 +67,7 @@ def test_a_brain_already_here_gets_the_release_it_asks_for(tmp_path, fake):
 
 @needs_shell
 @posix_only
-def test_an_uninstall_not_finished_is_said_and_finished_by_the_person(tmp_path, fake):
+def test_an_uninstall_not_finished_is_said_and_finished_by_the_person(tmp_path, fake, no_brain_on_path):
     link = with_launcher(fake, tmp_path)
     link.parent.mkdir()
     link.touch()
@@ -78,7 +86,7 @@ def test_an_uninstall_not_finished_is_said_and_finished_by_the_person(tmp_path, 
 
 @needs_shell
 @posix_only
-def test_an_install_cut_off_before_its_command_is_simply_run_again(tmp_path, fake):
+def test_an_install_cut_off_before_its_command_is_simply_run_again(tmp_path, fake, no_brain_on_path):
     """Nothing was recorded, so it is no uninstall: the same command installs over what is there."""
     code, out, err = manager(tmp_path, *apply_args(fake), "-Apply", catalogue=fake["catalogue"])
     assert code == 0, out + err

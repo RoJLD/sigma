@@ -134,13 +134,19 @@ function Get-Version { if (-not (Test-Path -LiteralPath $bin)) { return '' }; $m
 function Get-Pin { return [regex]::Match([IO.File]::ReadAllText($configPath, $utf8), '"pin":\s*"([^"]+)"').Groups[1].Value }
 function Get-OwnLog { $p = Join-Path $sigma 'manager.log.jsonl'; if (Test-Path -LiteralPath $p) { return @(Get-Content -LiteralPath $p | Where-Object { $_ }).Count } else { return 0 } }
 
+function Get-Sha([string]$path) {
+    # Not Get-FileHash: Windows PowerShell started from PowerShell 7 looks for it among the other's modules.
+    $sha = [Security.Cryptography.SHA256]::Create()
+    try { return [BitConverter]::ToString($sha.ComputeHash([IO.File]::ReadAllBytes($path))).Replace('-', '').ToLowerInvariant() } finally { $sha.Dispose() }
+}
+
 function Get-Prints([string]$folder, [string]$skip = '') {
     # Every file of a folder with its hash: what "nothing changed" is read from.
     $rows = @()
     if (Test-Path -LiteralPath $folder) {
         foreach ($f in @(Get-ChildItem -LiteralPath $folder -Recurse -Force -File | Sort-Object FullName)) {
             if ($skip -and $f.FullName -match $skip) { continue }
-            $rows += $f.FullName.Substring($folder.Length) + ' ' + (Get-FileHash -LiteralPath $f.FullName -Algorithm SHA256).Hash
+            $rows += $f.FullName.Substring($folder.Length) + ' ' + (Get-Sha $f.FullName)
         }
     }
     return ($rows -join "`n")
@@ -232,8 +238,8 @@ Log ("installed: brain $first; git identity: " + $(if ($identity) { 'yes' } else
 Expect 'the Brain the Manager installed answers its version' ([bool]$first)
 [IO.File]::WriteAllText((Join-Path $mine 'notes/my-own-note.md'), "# Mine`n`nWritten between the install and the update.`n", $utf8)
 if ($identity) { [void](Run-Git @('add', 'notes/my-own-note.md')); [void](Run-Git @('commit', '-q', '-m', 'a note of mine')) }
-$noteHash = (Get-FileHash -LiteralPath (Join-Path $mine 'notes/my-own-note.md')).Hash
-function Test-Note { $p = Join-Path $mine 'notes/my-own-note.md'; return ((Test-Path -LiteralPath $p) -and (Get-FileHash -LiteralPath $p).Hash -eq $noteHash) }
+$noteHash = Get-Sha (Join-Path $mine 'notes/my-own-note.md')
+function Test-Note { $p = Join-Path $mine 'notes/my-own-note.md'; return ((Test-Path -LiteralPath $p) -and (Get-Sha $p) -eq $noteHash) }
 
 if ($Scenario -ne 'cycle') {
     # ------------------------------------------------------------ what goes wrong
