@@ -142,7 +142,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$ManagerVersion = '0.3.1'
+$ManagerVersion = '0.3.2'
 $given = $PSBoundParameters
 $inv = [Globalization.CultureInfo]::InvariantCulture
 $utf8 = New-Object Text.UTF8Encoding $false

@@ -54,7 +54,7 @@ it was tried against a fake part only.
 ## Tests
 
 ```bash
-python -m pip install pytest "brain @ git+https://github.com/RoJLD/brain.git@v0.13.1#subdirectory=packages/brain"
+python -m pip install pytest "brain @ git+https://github.com/RoJLD/brain.git@v0.14.0#subdirectory=packages/brain"
 python -m pytest tests
 ```
 
