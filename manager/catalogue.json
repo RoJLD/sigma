@@ -1,10 +1,10 @@
 {
   "schema": "catalogue/v1",
   "generated": {
-    "at": "2026-12-27T00:05:07Z",
+    "at": "2026-12-31T22:07:03Z",
     "by": "sigma-catalogue 0.1.0",
     "from": [
-      "brain catalogue emit in a neutral brain (brain 0.13.1)",
+      "brain catalogue emit in a neutral brain (brain 0.14.0)",
       "catalogue/parts.json"
     ]
   },
@@ -671,13 +671,13 @@
       "id": "base",
       "name": "the brain engine",
       "kind": "base",
-      "version": "0.13.1",
+      "version": "0.14.0",
       "bundled": true,
       "licence": "BUSL-1.1",
       "brick": "brain",
       "source": {
         "url": "https://github.com/RoJLD/brain.git",
-        "signature": "the signed git tag v0.13.1"
+        "signature": "the signed git tag v0.14.0"
       },
       "install": {
         "repo": "https://github.com/RoJLD/brain.git",
@@ -959,7 +959,7 @@
             }
           ]
         },
-        "ref": "v0.13.1"
+        "ref": "v0.14.0"
       },
       "commands": {
         "update": [

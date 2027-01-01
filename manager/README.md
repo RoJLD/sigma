@@ -190,8 +190,8 @@ running them waits for the shared lifecycle contract, after the engine's 1.0.
 ### What the settings moment says of leaving
 
 `-Status` prints each part's own commands, then what they do not say: the clone the part was installed from, which its
-uninstall leaves on the disk; the written procedure to go back to the version before, which no command does yet; and
-whether Claude Code is linked.
+uninstall leaves on the disk; how to go back to the version before (`brain update --to`, from the Brain 0.14.0 on, else the written procedure);
+and whether Claude Code is linked.
 
 ### A Brain already here
 
@@ -333,13 +333,14 @@ behind the engine, as between an engine's release and the Manager's next one.
 
 Each line is `ok`, `FAIL` or `known`: a known defect is one already reported, named in `$known` at the top of the
 script. It is still checked, and the run fails once it no longer happens, so that its line is taken out. Known on
-2026-12-26, against the Brain 0.12.0 updated to 0.13.1 (the five defects of the Manager itself are corrected in 0.2.1):
+2026-12-26, against the Brain 0.12.0 updated to 0.13.1, and seen again on 2026-12-31 with an update to 0.14.0 (the five
+defects of the Manager itself are corrected in 0.2.1):
 
 | Name | What happens | Where |
 |---|---|---|
-| `broken-venv` | an install killed before pip is in the Brain's Python folder fails at every later run, and the Manager says to run it again; removing `~/.brain/venv` by hand repairs it | the engine's installer |
+| `broken-venv` | an install killed before pip is in the Brain's Python folder fails at every later run, and the Manager says to run it again; removing `~/.brain/venv` by hand repairs it. The proof installs 0.12.0; 0.14.0's own installer rebuilds that folder | the engine's installer |
 | `sync-uncommitted` | the update leaves the hooks it rendered uncommitted, and does not say so | the engine |
-| `plan-length` | the update's plan prints the whole changelog in between: 1 224 lines | the engine |
+| `plan-length` | the update's plan prints the whole changelog in between: 1 695 lines from 0.12.0 to 0.14.0 | the engine |
 
 ## Not verified, and limits
 

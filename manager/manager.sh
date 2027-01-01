@@ -12,7 +12,7 @@
 #   sh manager.sh -Preset agent-pilot -Apply      fetch PowerShell if needed, then run the plan
 #
 # Exit: manager.ps1's (0 done, 1 failed, 2 refused); 2 when the bootstrap needs a gesture of yours first.
-# The version and the hashes are the ones the Brain's own preflight pins at v0.13.1 (the vendor's hashes.sha256).
+# The version and the hashes are the ones the Brain's own preflight pins at v0.14.0 (the vendor's hashes.sha256).
 
 set -u
 
