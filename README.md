@@ -12,7 +12,8 @@ Ce dépôt contient l'entrée de Sigma :
 |---|---|
 | [`manager/`](manager/README.md) | le Gestionnaire : il demande ce qui vous amène, regarde la machine, montre son plan, puis installe sur votre oui. Son catalogue public y est aussi |
 | [`page/`](page/README.md) | la page d'accueil, en français et en anglais, construite depuis ce catalogue. Elle n'est pas encore en ligne |
-| `tests/` | les essais des deux |
+| [`security/`](security/README.md) | la liste vierge des contrôles de sécurité : 216 points à vérifier chez vous, sur trois niveaux |
+| `tests/` | les essais des trois |
 
 Voir le plan, sans rien changer à la machine :
 
@@ -41,7 +42,8 @@ This repository holds the way into Sigma:
 |---|---|
 | [`manager/`](manager/README.md) | the Manager: it asks what brings you, looks at the machine, shows its plan, then installs on your yes. Its public catalogue is there too |
 | [`page/`](page/README.md) | the landing page, in French and English, built from that catalogue. It is not online yet |
-| `tests/` | the tests of both |
+| [`security/`](security/README.md) | the blank list of security controls: 216 points to check at home, at three levels (in French) |
+| `tests/` | the tests of the three |
 
 See the plan, with nothing changed on the machine: the commands above. The whole install was tried on Linux. On Windows
 it was tried against a fake part only.
