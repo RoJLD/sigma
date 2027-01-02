@@ -1,0 +1,2824 @@
+{
+ "format": "sigma.controls/v1",
+ "date": "2026-12-25",
+ "level_rule_fr": "On regarde deux choses, ce que la chose garde et qui peut la joindre, et on prend le niveau le plus haut des deux. Une pièce partagée (du code commun, une machine, un compte) prend le niveau le plus haut de ce qu'elle sert. Les niveaux se cumulent : le niveau 2 contient le niveau 1, le niveau 3 contient les deux. Une app de niveau 3 ne s'ouvre pas à internet.",
+ "levels": [
+  {
+   "id": 1,
+   "name_fr": "Socle",
+   "meaning_fr": "Le minimum pour tout ce qui tourne. Une erreur ici gêne mais ne fait de tort à personne : données ordinaires, sur ce PC seulement."
+  },
+  {
+   "id": 2,
+   "name_fr": "Renforcé",
+   "meaning_fr": "Pour ce qui sort du PC ou garde des données personnelles. Une erreur ici expose ta vie privée ou celle d'autres personnes."
+  },
+  {
+   "id": 3,
+   "name_fr": "Sensible",
+   "meaning_fr": "Pour l'argent, la santé, les secrets et tout ce qui peut agir en ton nom. Une erreur ici coûte de l'argent, ton identité, ou donne la main sur tout le reste."
+  }
+ ],
+ "targets": [
+  {
+   "id": "web",
+   "name_fr": "App web",
+   "what_fr": "Une app avec son serveur et sa page, y compris installée sur un téléphone."
+  },
+  {
+   "id": "local",
+   "name_fr": "Logiciel local",
+   "what_fr": "Ce qui tourne sur le PC avec tes droits sans être une app web : commandes, installeurs, tâches planifiées, raccourcis."
+  },
+  {
+   "id": "service",
+   "name_fr": "Service",
+   "what_fr": "Ce qui reste allumé et que d'autres programmes appellent : courtier de messages, service de connexion, serveur MCP, collecteur."
+  },
+  {
+   "id": "machine",
+   "name_fr": "Machine et comptes",
+   "what_fr": "Les PC, les serveurs, le téléphone, le réseau de la maison, et les comptes de fournisseurs qui tiennent le reste."
+  },
+  {
+   "id": "agent",
+   "name_fr": "Agent IA",
+   "what_fr": "Les agents qui écrivent du code ou agissent pour toi, les serveurs MCP et les plugins qu'ils utilisent, et l'IA appelée depuis une app."
+  },
+  {
+   "id": "data",
+   "name_fr": "Données",
+   "what_fr": "Les bases des apps, les photos, les sauvegardes, les secrets, les journaux, la mémoire des agents."
+  },
+  {
+   "id": "chain",
+   "name_fr": "Chaîne de livraison",
+   "what_fr": "Le chemin du code jusqu'à ce qui tourne : dépôts, dépendances, contrôles avant fusion, mises à jour."
+  }
+ ],
+ "families": [
+  {
+   "id": "INV",
+   "name_fr": "Inventaire et niveau",
+   "question_fr": "Sait-on ce qui existe, ce que chaque chose garde, qui peut l'atteindre et quel niveau elle doit tenir ?"
+  },
+  {
+   "id": "CPT",
+   "name_fr": "Comptes et connexion",
+   "question_fr": "Qui est en face, et comment en est-on sûr ?"
+  },
+  {
+   "id": "DRT",
+   "name_fr": "Droits et partage",
+   "question_fr": "Une fois reconnu, qu'a-t-on le droit de voir et de faire, et pas plus ?"
+  },
+  {
+   "id": "ENT",
+   "name_fr": "Entrées",
+   "question_fr": "Ce qui arrive de l'extérieur (une requête, un fichier, un message) peut-il faire faire au programme autre chose que prévu ?"
+  },
+  {
+   "id": "NAV",
+   "name_fr": "Page et navigateur",
+   "question_fr": "Le navigateur peut-il être retourné contre l'app : par la page d'un autre site, par un texte qui devient du code, par un cookie volé ?"
+  },
+  {
+   "id": "SEC",
+   "name_fr": "Secrets et clés",
+   "question_fr": "Où sont les clés, qui peut les lire, et sait-on les remplacer ?"
+  },
+  {
+   "id": "DON",
+   "name_fr": "Données et vie privée",
+   "question_fr": "Les données sont-elles protégées là où elles dorment, et ne garde-t-on et ne montre-t-on que le nécessaire ?"
+  },
+  {
+   "id": "RES",
+   "name_fr": "Réseau et exposition",
+   "question_fr": "Qui peut joindre quoi, par quel chemin, et ce qui circule est-il chiffré ?"
+  },
+  {
+   "id": "SAV",
+   "name_fr": "Pannes et pertes",
+   "question_fr": "Si un disque meurt, une machine est volée ou une erreur efface tout, retrouve-t-on les données, et en combien de temps ?"
+  },
+  {
+   "id": "TRA",
+   "name_fr": "Traces et alerte",
+   "question_fr": "Saurait-on qu'il s'est passé quelque chose, et pourrait-on dire quoi ?"
+  },
+  {
+   "id": "FAB",
+   "name_fr": "Fabrication et dépendances",
+   "question_fr": "Ce qui tourne est-il bien ce qui a été écrit et relu, avec des composants connus ?"
+  },
+  {
+   "id": "MAJ",
+   "name_fr": "Mises à jour et correctifs",
+   "question_fr": "Un correctif atteint-il vite tout ce qu'il doit atteindre, sans rien casser ?"
+  },
+  {
+   "id": "CLO",
+   "name_fr": "Cloisonnement",
+   "question_fr": "Si une pièce tombe ou se fait piéger, qu'emporte-t-elle avec elle ?"
+  },
+  {
+   "id": "IA",
+   "name_fr": "Injection et autonomie des agents",
+   "question_fr": "Un agent peut-il être détourné par ce qu'il lit, et que peut-il faire quand tu n'es pas là ?"
+  },
+  {
+   "id": "INC",
+   "name_fr": "Incident et pilotage",
+   "question_fr": "Le jour où ça arrive, sait-on quoi faire ; et qui décide des exceptions, avec quelle date de revue ?"
+  }
+ ],
+ "standards": [
+  {
+   "id": "asvs",
+   "name": "OWASP Application Security Verification Standard",
+   "version": "5.0.0",
+   "read": true,
+   "url": "https://github.com/OWASP/ASVS/tree/v5.0.0"
+  },
+  {
+   "id": "tcasvs",
+   "name": "OWASP Thick Client Application Security Verification Standard",
+   "version": "5.0.0",
+   "read": true,
+   "url": "https://github.com/OWASP/TCASVS/tree/main/5.0/en"
+  },
+  {
+   "id": "ssdf",
+   "name": "NIST Secure Software Development Framework, SP 800-218",
+   "version": "1.1",
+   "read": false,
+   "url": "https://csrc.nist.gov/pubs/sp/800/218/final"
+  },
+  {
+   "id": "slsa",
+   "name": "SLSA, Supply-chain Levels for Software Artifacts",
+   "version": "1.2",
+   "read": false,
+   "url": "https://slsa.dev/spec/v1.2/"
+  },
+  {
+   "id": "cis",
+   "name": "CIS Critical Security Controls",
+   "version": "8.1",
+   "read": false,
+   "url": "https://www.cisecurity.org/controls/v8-1"
+  },
+  {
+   "id": "anssi",
+   "name": "ANSSI, Guide d'hygiène informatique",
+   "version": "2.0",
+   "read": false,
+   "url": "https://cyber.gouv.fr/publications/guide-dhygiene-informatique"
+  },
+  {
+   "id": "llm",
+   "name": "OWASP Top 10 for LLM Applications",
+   "version": "2025",
+   "read": false,
+   "url": "https://github.com/OWASP/www-project-top-10-for-large-language-model-applications"
+  },
+  {
+   "id": "agentic",
+   "name": "OWASP Top 10 for Agentic Applications",
+   "version": "2026",
+   "read": false,
+   "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"
+  },
+  {
+   "id": "linddun",
+   "name": "LINDDUN, modèle de menaces pour la vie privée",
+   "version": "édition 2023",
+   "read": false,
+   "url": "https://linddun.org/"
+  },
+  {
+   "id": "rgpd",
+   "name": "Règlement général sur la protection des données (UE) 2016/679",
+   "version": "texte de 2016, applicable depuis 2018",
+   "read": false,
+   "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+  },
+  {
+   "id": "cra",
+   "name": "Cyber Resilience Act, règlement (UE) 2024/2847",
+   "version": "en vigueur depuis le 10 décembre 2024 ; signalements dus depuis le 11 septembre 2026 ; reste des obligations au 11 décembre 2027",
+   "read": false,
+   "url": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj"
+  }
+ ],
+ "controls": [
+  {
+   "id": "INV-WEB-1-1",
+   "family": "INV",
+   "target": "web",
+   "level": 1,
+   "control_fr": "Chaque app déclare dans sa fiche ce qu'elle garde, qui peut la joindre et le niveau qu'elle doit tenir.",
+   "refs": [
+    "ASVS 14.1.1",
+    "TCASVS 3.1.1",
+    "CIS 3.2"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "INV-WEB-2-1",
+   "family": "INV",
+   "target": "web",
+   "level": 2,
+   "control_fr": "La fiche de l'app liste ses portes d'entrée : routes ouvertes sans connexion, noms d'hôte acceptés, jetons.",
+   "refs": [
+    "TCASVS 1.4.1",
+    "TCASVS 1.4.2",
+    "ASVS 13.1.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "INV-WEB-3-1",
+   "family": "INV",
+   "target": "web",
+   "level": 3,
+   "control_fr": "Une app de niveau 3 a son propre modèle de menaces dans son dépôt, et chaque menace ouverte a un point de suivi.",
+   "refs": [
+    "TCASVS 1.1.1",
+    "TCASVS 1.1.4",
+    "TCASVS 1.2.4",
+    "SSDF PW.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "INV-LOC-1-1",
+   "family": "INV",
+   "target": "local",
+   "level": 1,
+   "control_fr": "Chaque outil qui tourne avec tes droits (commande, tâche planifiée, raccourci) est dans une liste tenue par script.",
+   "refs": [
+    "CIS 2.1",
+    "TCASVS 1.4.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "INV-SVC-1-1",
+   "family": "INV",
+   "target": "service",
+   "level": 1,
+   "control_fr": "Chaque service allumé en permanence est déclaré avec son port et la liste de qui a le droit de l'appeler.",
+   "refs": [
+    "TCASVS 6.2.1",
+    "TCASVS 6.2.2",
+    "TCASVS 1.4.1",
+    "CIS 4"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "INV-MAC-1-1",
+   "family": "INV",
+   "target": "machine",
+   "level": 1,
+   "control_fr": "Chaque machine et chaque compte de fournisseur (hébergement du code, cloud, réseau privé, IA, téléphone) est dans l'inventaire avec son niveau.",
+   "refs": [
+    "CIS 1.1",
+    "CIS 15.1",
+    "ANSSI hygiène"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "INV-MAC-2-1",
+   "family": "INV",
+   "target": "machine",
+   "level": 2,
+   "control_fr": "La fiche de chaque machine dit si son disque est chiffré, si elle se verrouille seule, si elle se met à jour, et la date du dernier contrôle.",
+   "refs": [
+    "CIS 4.1",
+    "CIS 1.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "INV-AGT-1-1",
+   "family": "INV",
+   "target": "agent",
+   "level": 1,
+   "control_fr": "Chaque agent, serveur MCP, plugin et tâche de nuit est listé avec ce qu'il a le droit de faire.",
+   "refs": [
+    "ASI04",
+    "LLM03:2025",
+    "CIS 2.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "INV-DON-1-1",
+   "family": "INV",
+   "target": "data",
+   "level": 1,
+   "control_fr": "Chaque lot de données a une classe : ordinaire, personnelle ou sensible.",
+   "refs": [
+    "ASVS 14.1.1",
+    "TCASVS 3.1.1",
+    "CIS 3.2",
+    "RGPD art. 30"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "INV-DON-2-1",
+   "family": "INV",
+   "target": "data",
+   "level": 2,
+   "control_fr": "Pour chaque classe, une règle écrite dit : chiffrement, sauvegarde, durée de garde, ce qu'on a le droit d'écrire dans un journal.",
+   "refs": [
+    "ASVS 14.1.2",
+    "ASVS 14.2.4",
+    "RGPD art. 5"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "INV-LIV-1-1",
+   "family": "INV",
+   "target": "chain",
+   "level": 1,
+   "control_fr": "Chaque dépôt a une visibilité voulue (public ou privé), et ce qui ne doit jamais y entrer est vérifié.",
+   "refs": [
+    "SSDF PS.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "INV-LIV-2-1",
+   "family": "INV",
+   "target": "chain",
+   "level": 2,
+   "control_fr": "Une base de code commune à plusieurs apps a son propre modèle de menaces, dont toutes héritent.",
+   "refs": [
+    "TCASVS 1.1.1",
+    "TCASVS 1.1.3",
+    "SSDF PW.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "CPT-WEB-1-1",
+   "family": "CPT",
+   "target": "web",
+   "level": 1,
+   "control_fr": "Sans connexion (mode local), l'app ne répond qu'à ce PC : aucun autre nom d'hôte n'est accepté.",
+   "refs": [
+    "TCASVS 6.2.2",
+    "TCASVS 6.2.3"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "CPT-WEB-1-2",
+   "family": "CPT",
+   "target": "web",
+   "level": 1,
+   "control_fr": "Il n'y a ni mot de passe ni compte par défaut : on entre par clé d'accès, ou pas du tout.",
+   "refs": [
+    "ASVS 6.3.2",
+    "ASVS 6.4.2"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "CPT-WEB-1-3",
+   "family": "CPT",
+   "target": "web",
+   "level": 1,
+   "control_fr": "Les essais de connexion sont limités par visiteur.",
+   "refs": [
+    "ASVS 6.3.1",
+    "ASVS 2.4.1",
+    "ASVS 15.3.4"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "CPT-WEB-1-4",
+   "family": "CPT",
+   "target": "web",
+   "level": 1,
+   "control_fr": "Le jeton de session est tiré au hasard, gardé seulement sous forme d'empreinte, et meurt à la déconnexion.",
+   "refs": [
+    "ASVS 7.2.1",
+    "ASVS 7.2.3",
+    "ASVS 7.4.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "CPT-WEB-2-1",
+   "family": "CPT",
+   "target": "web",
+   "level": 2,
+   "control_fr": "Dès qu'une app est joignable hors du PC, on y entre par clé d'accès avec vérification de la personne (code ou empreinte).",
+   "refs": [
+    "ASVS 6.3.3",
+    "ASVS 6.3.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "CPT-WEB-2-2",
+   "family": "CPT",
+   "target": "web",
+   "level": 2,
+   "control_fr": "Une session s'arrête après un temps sans usage et après une durée maximale, tous deux écrits pour chaque niveau.",
+   "refs": [
+    "ASVS 7.3.1",
+    "ASVS 7.3.2",
+    "ASVS 7.1.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "CPT-WEB-2-3",
+   "family": "CPT",
+   "target": "web",
+   "level": 2,
+   "control_fr": "Chacun peut voir ses clés d'accès et ses sessions, en retirer une, et tout fermer d'un coup.",
+   "refs": [
+    "ASVS 7.5.2",
+    "ASVS 7.4.3",
+    "ASVS 6.5.6"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "CPT-WEB-2-4",
+   "family": "CPT",
+   "target": "web",
+   "level": 2,
+   "control_fr": "Un appareil perdu se traite par une marche écrite : retirer sa clé, fermer ses sessions, réinviter la personne.",
+   "refs": [
+    "ASVS 6.4.4",
+    "ASVS 6.5.6"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "CPT-WEB-2-5",
+   "family": "CPT",
+   "target": "web",
+   "level": 2,
+   "control_fr": "Un code d'invitation est tiré au hasard, ne sert qu'une fois et expire.",
+   "refs": [
+    "ASVS 6.4.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "CPT-WEB-3-1",
+   "family": "CPT",
+   "target": "web",
+   "level": 3,
+   "control_fr": "Avant un geste grave (tout exporter, supprimer, changer les accès), l'app redemande la clé d'accès.",
+   "refs": [
+    "ASVS 7.5.1",
+    "ASVS 7.5.3"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "CPT-WEB-3-2",
+   "family": "CPT",
+   "target": "web",
+   "level": 3,
+   "control_fr": "Ajouter une clé d'accès demande de se réauthentifier et prévient la personne.",
+   "refs": [
+    "ASVS 7.5.1",
+    "ASVS 6.3.7"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "CPT-SVC-1-1",
+   "family": "CPT",
+   "target": "service",
+   "level": 1,
+   "control_fr": "Un service n'accepte un autre programme qu'avec un jeton ou un mot de passe tiré au hasard, propre à chaque appelant.",
+   "refs": [
+    "ASVS 13.2.1",
+    "TCASVS 6.2.3",
+    "TCASVS 6.4.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "CPT-SVC-2-1",
+   "family": "CPT",
+   "target": "service",
+   "level": 2,
+   "control_fr": "Le jeton d'un service se compare sans fuite par le temps de réponse, et se change sans tout réinstaller.",
+   "refs": [
+    "ASVS 11.2.4",
+    "ASVS 13.3.4"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "CPT-SVC-3-1",
+   "family": "CPT",
+   "target": "service",
+   "level": 3,
+   "control_fr": "Le service de connexion partagé n'écoute que ce PC, n'a qu'un compte, et ce compte a un second facteur.",
+   "refs": [
+    "ASVS 6.3.3",
+    "TCASVS 6.2.2"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "CPT-MAC-1-1",
+   "family": "CPT",
+   "target": "machine",
+   "level": 1,
+   "control_fr": "Chaque machine et le téléphone se verrouillent seuls et s'ouvrent par code ou empreinte.",
+   "refs": [
+    "CIS 4.3",
+    "ANSSI hygiène"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "CPT-MAC-2-1",
+   "family": "CPT",
+   "target": "machine",
+   "level": 2,
+   "control_fr": "Chaque compte de fournisseur a un second facteur qui résiste à l'hameçonnage (clé d'accès ou clé physique), et des codes de secours rangés hors ligne.",
+   "refs": [
+    "CIS 6.3",
+    "CIS 6.5",
+    "ANSSI hygiène"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "CPT-AGT-1-1",
+   "family": "CPT",
+   "target": "agent",
+   "level": 1,
+   "control_fr": "Ce qu'un agent écrit à un autre est signé par sa machine et n'est jamais lu comme ta parole.",
+   "refs": [
+    "ASI07",
+    "ASI03"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "CPT-AGT-2-1",
+   "family": "CPT",
+   "target": "agent",
+   "level": 2,
+   "control_fr": "Une réponse à une question réservée au propriétaire n'est acceptée que signée par lui.",
+   "refs": [
+    "ASI09",
+    "ASI03"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "DRT-WEB-1-1",
+   "family": "DRT",
+   "target": "web",
+   "level": 1,
+   "control_fr": "Chaque route qui lit ou écrit des données vérifie, côté serveur, que l'appelant y a droit.",
+   "refs": [
+    "ASVS 8.2.1",
+    "ASVS 8.3.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "DRT-WEB-1-2",
+   "family": "DRT",
+   "target": "web",
+   "level": 1,
+   "control_fr": "Les routes d'outillage (développement, arrêt de l'app) ne répondent qu'à ce PC, jamais à travers un relais.",
+   "refs": [
+    "ASVS 13.4.5",
+    "TCASVS 6.2.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "DRT-WEB-2-1",
+   "family": "DRT",
+   "target": "web",
+   "level": 2,
+   "control_fr": "On ne peut pas lire ni modifier l'objet d'un autre en changeant un identifiant dans l'adresse.",
+   "refs": [
+    "ASVS 8.2.2",
+    "ASVS 8.4.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "DRT-WEB-2-2",
+   "family": "DRT",
+   "target": "web",
+   "level": 2,
+   "control_fr": "Trois rôles par espace partagé (organisateur, membre, invité), et le dernier organisateur ne peut pas partir.",
+   "refs": [
+    "ASVS 8.1.1",
+    "ASVS 2.3.4"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "DRT-WEB-2-3",
+   "family": "DRT",
+   "target": "web",
+   "level": 2,
+   "control_fr": "Un lien de partage ouvre une seule chose, a une fin, se retire, et n'est gardé que sous forme d'empreinte.",
+   "refs": [
+    "ASVS 8.2.2",
+    "ASVS 14.2.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "DRT-WEB-3-1",
+   "family": "DRT",
+   "target": "web",
+   "level": 3,
+   "control_fr": "Dans une app de niveau 3, rien ne se partage par lien : il faut un compte.",
+   "refs": [
+    "ASVS 6.3.4"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "DRT-LOC-1-1",
+   "family": "DRT",
+   "target": "local",
+   "level": 1,
+   "control_fr": "Une commande qui change quelque chose montre d'abord son plan et n'agit qu'avec ton accord.",
+   "refs": [
+    "TCASVS 2.4.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "DRT-LOC-2-1",
+   "family": "DRT",
+   "target": "local",
+   "level": 2,
+   "control_fr": "Un outil local ne demande jamais les droits d'administrateur, sauf une courte liste écrite.",
+   "refs": [
+    "TCASVS 2.3.6",
+    "TCASVS 2.4.1",
+    "CIS 5.4"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "DRT-SVC-1-1",
+   "family": "DRT",
+   "target": "service",
+   "level": 1,
+   "control_fr": "Un service ne donne à chaque appelant que ce qui le concerne, et un service de lecture n'a aucune route d'écriture.",
+   "refs": [
+    "ASVS 13.2.2",
+    "ASVS 8.2.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "DRT-AGT-1-1",
+   "family": "DRT",
+   "target": "agent",
+   "level": 1,
+   "control_fr": "Les gestes du propriétaire (publier, étiqueter une version, changer une clé, créer une tâche planifiée, ouvrir un compte) sont refusés à un agent, quoi que dise le texte qu'il a lu.",
+   "refs": [
+    "ASI03",
+    "LLM06:2025"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "DRT-AGT-1-2",
+   "family": "DRT",
+   "target": "agent",
+   "level": 1,
+   "control_fr": "Un agent ne change pas ses propres réglages de sécurité, et ne lance pas une autre session avec moins de gardes.",
+   "refs": [
+    "ASI10",
+    "ASI03"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "DRT-AGT-2-1",
+   "family": "DRT",
+   "target": "agent",
+   "level": 2,
+   "control_fr": "Un agent ne fusionne pas son propre travail : la fusion attend ta parole.",
+   "refs": [
+    "ASI09",
+    "LLM06:2025"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "DRT-AGT-3-1",
+   "family": "DRT",
+   "target": "agent",
+   "level": 3,
+   "control_fr": "Une nuit sans personne ne démarre que par ton geste, ne pose aucune question à laquelle personne ne répond, et s'arrête à ses bornes.",
+   "refs": [
+    "ASI08",
+    "ASI10",
+    "LLM10:2025"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "DRT-DON-2-1",
+   "family": "DRT",
+   "target": "data",
+   "level": 2,
+   "control_fr": "Chaque lot de données dit où il a le droit de partir (nulle part, tes machines, un dépôt privé, public), et un contrôle refuse le reste.",
+   "refs": [
+    "ASVS 14.2.3",
+    "LINDDUN divulgation"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "DRT-LIV-1-1",
+   "family": "DRT",
+   "target": "chain",
+   "level": 1,
+   "control_fr": "Personne, ni toi par mégarde ni un agent, ne pousse directement sur la branche principale ni ne réécrit l'historique.",
+   "refs": [
+    "SSDF PS.1",
+    "SLSA Source"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "DRT-LIV-2-1",
+   "family": "DRT",
+   "target": "chain",
+   "level": 2,
+   "control_fr": "Les jetons d'accès aux dépôts sont limités à un dépôt et à une durée.",
+   "refs": [
+    "SSDF PS.1",
+    "CIS 6.3"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "ENT-WEB-1-1",
+   "family": "ENT",
+   "target": "web",
+   "level": 1,
+   "control_fr": "Toute requête à la base passe ses valeurs en paramètres, jamais collées dans le texte de la requête.",
+   "refs": [
+    "ASVS 1.2.4"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "ENT-WEB-1-2",
+   "family": "ENT",
+   "target": "web",
+   "level": 1,
+   "control_fr": "Chaque entrée est vérifiée côté serveur : type, longueur, valeurs permises.",
+   "refs": [
+    "ASVS 2.2.1",
+    "ASVS 2.2.2"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "ENT-WEB-1-3",
+   "family": "ENT",
+   "target": "web",
+   "level": 1,
+   "control_fr": "Lancer un programme se fait avec une liste d'arguments, jamais par une ligne de commande construite.",
+   "refs": [
+    "ASVS 1.2.5",
+    "TCASVS 4.1.2",
+    "TCASVS 4.1.4"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "ENT-WEB-1-4",
+   "family": "ENT",
+   "target": "web",
+   "level": 1,
+   "control_fr": "Le corps d'une requête et un fichier reçu ont une taille maximale, refusée avant d'être lue en entier.",
+   "refs": [
+    "ASVS 5.2.1",
+    "ASVS 15.2.2"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "ENT-WEB-2-1",
+   "family": "ENT",
+   "target": "web",
+   "level": 2,
+   "control_fr": "Un fichier reçu est vérifié (type réel, taille, dimensions d'image) et rangé sous un nom choisi par l'app.",
+   "refs": [
+    "ASVS 5.2.2",
+    "ASVS 5.3.2",
+    "ASVS 5.2.6"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "ENT-WEB-2-2",
+   "family": "ENT",
+   "target": "web",
+   "level": 2,
+   "control_fr": "Quand le serveur va chercher une adresse donnée par quelqu'un, il refuse les adresses internes et ne suit pas les redirections.",
+   "refs": [
+    "ASVS 1.3.6",
+    "ASVS 15.3.2"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "ENT-WEB-2-3",
+   "family": "ENT",
+   "target": "web",
+   "level": 2,
+   "control_fr": "Ce qu'une source extérieure renvoie (flux, page, fichier importé) est lu strictement comme une donnée, jamais exécuté.",
+   "refs": [
+    "ASVS 1.5.1",
+    "ASVS 1.5.2",
+    "TCASVS 4.1.6"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "ENT-WEB-3-1",
+   "family": "ENT",
+   "target": "web",
+   "level": 3,
+   "control_fr": "Un export vers un tableur neutralise les formules.",
+   "refs": [
+    "ASVS 1.2.10"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "ENT-LOC-1-1",
+   "family": "ENT",
+   "target": "local",
+   "level": 1,
+   "control_fr": "Un outil local vérifie les chemins qu'on lui donne et refuse de sortir du dossier prévu.",
+   "refs": [
+    "TCASVS 4.1.5",
+    "ASVS 5.3.2"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "ENT-LOC-2-1",
+   "family": "ENT",
+   "target": "local",
+   "level": 2,
+   "control_fr": "Un outil qui relit un fichier d'état modifiable le valide avant de s'en servir.",
+   "refs": [
+    "TCASVS 4.1.3",
+    "TCASVS 4.3.3"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "ENT-SVC-1-1",
+   "family": "ENT",
+   "target": "service",
+   "level": 1,
+   "control_fr": "Un message reçu par un service est vérifié contre un format écrit avant d'être utilisé.",
+   "refs": [
+    "TCASVS 4.1.7",
+    "TCASVS 4.3.4",
+    "ASVS 2.2.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "ENT-SVC-2-1",
+   "family": "ENT",
+   "target": "service",
+   "level": 2,
+   "control_fr": "Un service borne ce qu'un appelant peut demander : taille, nombre, durée.",
+   "refs": [
+    "ASVS 2.4.1",
+    "ASVS 15.2.2",
+    "LLM10:2025"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "NAV-WEB-1-1",
+   "family": "NAV",
+   "target": "web",
+   "level": 1,
+   "control_fr": "Une écriture envoyée par la page d'un autre site est refusée.",
+   "refs": [
+    "ASVS 3.5.1",
+    "ASVS 3.5.2"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "NAV-WEB-1-2",
+   "family": "NAV",
+   "target": "web",
+   "level": 1,
+   "control_fr": "Aucune lecture ne modifie quoi que ce soit : une route GET n'écrit jamais.",
+   "refs": [
+    "ASVS 3.5.3"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "NAV-WEB-1-3",
+   "family": "NAV",
+   "target": "web",
+   "level": 1,
+   "control_fr": "Le serveur ne répond qu'aux noms d'hôte prévus, ce qui empêche une page d'un autre site de se faire passer pour lui.",
+   "refs": [
+    "TCASVS 6.2.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "NAV-WEB-1-4",
+   "family": "NAV",
+   "target": "web",
+   "level": 1,
+   "control_fr": "Chaque page porte une politique de contenu qui n'autorise que ses propres scripts.",
+   "refs": [
+    "ASVS 3.4.3",
+    "ASVS 3.4.6",
+    "ASVS 3.6.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "NAV-WEB-1-5",
+   "family": "NAV",
+   "target": "web",
+   "level": 1,
+   "control_fr": "Toutes les réponses interdisent au navigateur de deviner le type de contenu et de transmettre l'adresse de la page à un autre site.",
+   "refs": [
+    "ASVS 3.4.4",
+    "ASVS 3.4.5"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "NAV-WEB-1-6",
+   "family": "NAV",
+   "target": "web",
+   "level": 1,
+   "control_fr": "Un texte venu des données s'affiche comme du texte, jamais comme du code de page.",
+   "refs": [
+    "ASVS 1.2.1",
+    "ASVS 3.2.2",
+    "ASVS 1.3.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "NAV-WEB-2-1",
+   "family": "NAV",
+   "target": "web",
+   "level": 2,
+   "control_fr": "Le cookie de session est réservé au HTTPS, illisible par les scripts, limité au site, et son nom commence par __Host-.",
+   "refs": [
+    "ASVS 3.3.1",
+    "ASVS 3.3.2",
+    "ASVS 3.3.3",
+    "ASVS 3.3.4"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "NAV-WEB-2-2",
+   "family": "NAV",
+   "target": "web",
+   "level": 2,
+   "control_fr": "Chaque app a son propre nom d'hôte, même sur le PC (par exemple mon-app.localhost), pour que ses cookies et son stockage ne soient pas partagés avec les autres apps.",
+   "refs": [
+    "ASVS 3.5.4"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "NAV-WEB-2-3",
+   "family": "NAV",
+   "target": "web",
+   "level": 2,
+   "control_fr": "Une app servie en HTTPS impose le HTTPS pendant un an (en-tête HSTS).",
+   "refs": [
+    "ASVS 3.4.1",
+    "ASVS 12.2.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "NAV-WEB-2-4",
+   "family": "NAV",
+   "target": "web",
+   "level": 2,
+   "control_fr": "Les réponses qui portent des données privées disent au navigateur de ne pas les garder en cache.",
+   "refs": [
+    "ASVS 14.3.2",
+    "ASVS 14.2.2"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "NAV-WEB-2-5",
+   "family": "NAV",
+   "target": "web",
+   "level": 2,
+   "control_fr": "À la déconnexion, ce que la page gardait sur l'appareil (dernières lectures, écritures en attente) est effacé.",
+   "refs": [
+    "ASVS 14.3.1",
+    "ASVS 14.3.3"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "NAV-WEB-3-1",
+   "family": "NAV",
+   "target": "web",
+   "level": 3,
+   "control_fr": "Les pages s'isolent des autres fenêtres du navigateur, et les lectures privées vérifient d'où vient la requête.",
+   "refs": [
+    "ASVS 3.4.8",
+    "ASVS 3.5.8"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "NAV-WEB-3-2",
+   "family": "NAV",
+   "target": "web",
+   "level": 3,
+   "control_fr": "Une violation de la politique de contenu est signalée au serveur et relevée.",
+   "refs": [
+    "ASVS 3.4.7"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "NAV-LOC-1-1",
+   "family": "NAV",
+   "target": "local",
+   "level": 1,
+   "control_fr": "Une page servie par un outil local a son propre port, un jeton par démarrage et les mêmes protections qu'une app.",
+   "refs": [
+    "TCASVS 6.2.1",
+    "TCASVS 6.4.1",
+    "ASVS 3.4.3"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "NAV-SVC-1-1",
+   "family": "NAV",
+   "target": "service",
+   "level": 1,
+   "control_fr": "Un service local refuse les requêtes venues d'une page de navigateur : origine étrangère, nom rebondi vers l'adresse locale.",
+   "refs": [
+    "TCASVS 6.2.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "SEC-WEB-1-1",
+   "family": "SEC",
+   "target": "web",
+   "level": 1,
+   "control_fr": "Aucun secret dans le code, dans un fichier versionné ni sur une ligne de commande : l'app les reçoit dans son environnement au démarrage.",
+   "refs": [
+    "ASVS 13.3.1",
+    "TCASVS 3.2.1",
+    "TCASVS 2.1.9"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "SEC-WEB-2-1",
+   "family": "SEC",
+   "target": "web",
+   "level": 2,
+   "control_fr": "Chaque secret est lié à l'app qui en a besoin : une app ne peut pas demander celui d'une autre.",
+   "refs": [
+    "ASVS 13.3.2"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "SEC-WEB-3-1",
+   "family": "SEC",
+   "target": "web",
+   "level": 3,
+   "control_fr": "Chaque secret a une date de renouvellement et une marche de remplacement essayée.",
+   "refs": [
+    "ASVS 13.3.4",
+    "ASVS 13.1.4",
+    "TCASVS 5.1.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "SEC-LOC-1-1",
+   "family": "SEC",
+   "target": "local",
+   "level": 1,
+   "control_fr": "Un secret ne se tape jamais dans une session ni dans une commande : il se saisit masqué, deux fois.",
+   "refs": [
+    "TCASVS 3.2.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "SEC-LOC-1-2",
+   "family": "SEC",
+   "target": "local",
+   "level": 1,
+   "control_fr": "Les outils n'écrivent jamais un secret à l'écran, dans un journal ni dans un compte rendu.",
+   "refs": [
+    "TCASVS 3.2.3",
+    "ASVS 16.2.5"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "SEC-SVC-1-1",
+   "family": "SEC",
+   "target": "service",
+   "level": 1,
+   "control_fr": "Chaque service a ses propres secrets, tirés par script et scellés, jamais partagés entre services.",
+   "refs": [
+    "ASVS 13.2.3",
+    "ASVS 13.3.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "SEC-MAC-1-1",
+   "family": "SEC",
+   "target": "machine",
+   "level": 1,
+   "control_fr": "Les secrets au repos sont chiffrés pour deux destinataires au moins, dont une clé de secours gardée hors ligne.",
+   "refs": [
+    "TCASVS 3.3.3",
+    "ASVS 13.3.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "SEC-MAC-2-1",
+   "family": "SEC",
+   "target": "machine",
+   "level": 2,
+   "control_fr": "La clé de secours a été essayée pour de vrai, sur une machine hors ligne.",
+   "refs": [
+    "CIS 11.5"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "SEC-MAC-2-2",
+   "family": "SEC",
+   "target": "machine",
+   "level": 2,
+   "control_fr": "Retirer une machine de la liste entraîne le remplacement de tous les secrets qu'elle pouvait ouvrir.",
+   "refs": [
+    "ASVS 13.3.4"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "SEC-MAC-3-1",
+   "family": "SEC",
+   "target": "machine",
+   "level": 3,
+   "control_fr": "La clé de la machine est gardée par le matériel (puce de sécurité ou clé physique), pas à portée de tout programme de ton compte.",
+   "refs": [
+    "TCASVS 3.3.4",
+    "ASVS 13.3.3"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "SEC-AGT-1-1",
+   "family": "SEC",
+   "target": "agent",
+   "level": 1,
+   "control_fr": "Un agent ne peut ni déchiffrer un secret, ni lire le jeton de la machine, ni lire la connexion au fournisseur d'IA.",
+   "refs": [
+    "ASI03",
+    "LLM02:2025"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "SEC-AGT-2-1",
+   "family": "SEC",
+   "target": "agent",
+   "level": 2,
+   "control_fr": "Ce qu'un agent envoie dehors passe par un contrôle qui cherche les secrets et le contenu privé.",
+   "refs": [
+    "LLM02:2025",
+    "ASI02"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "SEC-DON-1-1",
+   "family": "SEC",
+   "target": "data",
+   "level": 1,
+   "control_fr": "Un contrôle cherche les secrets avant chaque commit, chaque export de mémoire et chaque enregistrement.",
+   "refs": [
+    "TCASVS 2.1.9"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "SEC-DON-2-1",
+   "family": "SEC",
+   "target": "data",
+   "level": 2,
+   "control_fr": "Personne ne peut remplacer un secret scellé ou ajouter un destinataire sans que cela se voie.",
+   "refs": [],
+   "state": "unknown"
+  },
+  {
+   "id": "SEC-LIV-1-1",
+   "family": "SEC",
+   "target": "chain",
+   "level": 1,
+   "control_fr": "Les contrôles automatiques avant fusion ne reçoivent aucun secret.",
+   "refs": [
+    "TCASVS 2.1.9",
+    "SSDF PO.5"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "SEC-LIV-3-1",
+   "family": "SEC",
+   "target": "chain",
+   "level": 3,
+   "control_fr": "La clé qui signe les versions est protégée par une clé physique ou un mot de passe, hors de portée des sessions d'agents.",
+   "refs": [
+    "TCASVS 2.1.7",
+    "SSDF PS.2"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "DON-WEB-1-1",
+   "family": "DON",
+   "target": "web",
+   "level": 1,
+   "control_fr": "L'app ne demande et ne garde que ce dont elle a besoin.",
+   "refs": [
+    "RGPD art. 5",
+    "LINDDUN identification",
+    "ASVS 14.2.6"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "DON-WEB-2-1",
+   "family": "DON",
+   "target": "web",
+   "level": 2,
+   "control_fr": "Une personne peut obtenir une copie de ses données et les faire effacer, sessions et liens compris.",
+   "refs": [
+    "RGPD art. 15",
+    "RGPD art. 17",
+    "RGPD art. 20",
+    "ASVS 7.4.2"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "DON-WEB-2-2",
+   "family": "DON",
+   "target": "web",
+   "level": 2,
+   "control_fr": "Une photo envoyée perd ses informations cachées (lieu, appareil) avant d'être gardée.",
+   "refs": [
+    "ASVS 14.2.8",
+    "LINDDUN identification"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "DON-WEB-2-3",
+   "family": "DON",
+   "target": "web",
+   "level": 2,
+   "control_fr": "Ce que l'app envoie à un service d'IA est dit à la personne, et rien de sensible n'y part sans nécessité.",
+   "refs": [
+    "LLM02:2025",
+    "ASVS 14.2.3",
+    "RGPD art. 13"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "DON-WEB-2-4",
+   "family": "DON",
+   "target": "web",
+   "level": 2,
+   "control_fr": "Une app ouverte à d'autres personnes affiche une note courte : quelles données, pour quoi, qui y a accès, comment les faire effacer.",
+   "refs": [
+    "RGPD art. 13",
+    "LINDDUN ignorance"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "DON-WEB-3-1",
+   "family": "DON",
+   "target": "web",
+   "level": 3,
+   "control_fr": "Les données d'argent ou de santé sont chiffrées dans leur base ou sur un volume chiffré à part, en plus du chiffrement du disque.",
+   "refs": [
+    "TCASVS 3.3.2",
+    "TCASVS 3.2.5",
+    "ASVS 14.2.4"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "DON-WEB-3-2",
+   "family": "DON",
+   "target": "web",
+   "level": 3,
+   "control_fr": "Une durée de garde est fixée pour chaque sorte de donnée sensible, et l'effacement est automatique.",
+   "refs": [
+    "ASVS 14.2.7",
+    "TCASVS 3.1.2",
+    "RGPD art. 5"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "DON-LOC-1-1",
+   "family": "DON",
+   "target": "local",
+   "level": 1,
+   "control_fr": "Les fichiers de données vivent dans le dossier data/ de l'app, hors du dépôt, lisibles par ton seul compte.",
+   "refs": [
+    "TCASVS 2.4.3",
+    "TCASVS 2.4.5",
+    "TCASVS 3.2.5"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "DON-LOC-2-1",
+   "family": "DON",
+   "target": "local",
+   "level": 2,
+   "control_fr": "Les fichiers temporaires et les journaux d'un outil ne contiennent pas de données privées et sont nettoyés.",
+   "refs": [
+    "TCASVS 3.5.1",
+    "TCASVS 3.5.2",
+    "TCASVS 3.2.3"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "DON-SVC-2-1",
+   "family": "DON",
+   "target": "service",
+   "level": 2,
+   "control_fr": "Un service qui relaie des messages ne garde un historique que pendant une durée fixée.",
+   "refs": [
+    "RGPD art. 5",
+    "LINDDUN liaison"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "DON-MAC-1-1",
+   "family": "DON",
+   "target": "machine",
+   "level": 1,
+   "control_fr": "Le disque de chaque machine qui garde des données ou des clés est chiffré.",
+   "refs": [
+    "CIS 3.6",
+    "TCASVS 3.3.2",
+    "ANSSI hygiène"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "DON-MAC-2-1",
+   "family": "DON",
+   "target": "machine",
+   "level": 2,
+   "control_fr": "Le téléphone qui porte les clés d'accès et les apps installées est chiffré, verrouillé et effaçable à distance.",
+   "refs": [
+    "CIS 3.6",
+    "CIS 4.3"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "DON-MAC-2-2",
+   "family": "DON",
+   "target": "machine",
+   "level": 2,
+   "control_fr": "Une machine qui part (vente, panne, don) est effacée selon une marche écrite, et retirée des accès.",
+   "refs": [
+    "CIS 3.5",
+    "ANSSI hygiène"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "DON-AGT-1-1",
+   "family": "DON",
+   "target": "agent",
+   "level": 1,
+   "control_fr": "Rien de privé ne part, par un agent, vers le dépôt public ni vers un service extérieur.",
+   "refs": [
+    "LLM02:2025"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "DON-AGT-2-1",
+   "family": "DON",
+   "target": "agent",
+   "level": 2,
+   "control_fr": "La mémoire et les notes qu'un agent relira ne deviennent des règles qu'après ta relecture.",
+   "refs": [
+    "ASI06",
+    "LLM04:2025"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "DON-DON-1-1",
+   "family": "DON",
+   "target": "data",
+   "level": 1,
+   "control_fr": "Les écritures qui vont ensemble réussissent toutes ou aucune, et les changements de structure de la base sont des fichiers du dépôt appliqués dans l'ordre.",
+   "refs": [
+    "ASVS 2.3.3"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "DON-DON-2-1",
+   "family": "DON",
+   "target": "data",
+   "level": 2,
+   "control_fr": "Les données d'exemple, de test et de démonstration ne contiennent rien de réel.",
+   "refs": [
+    "RGPD art. 25",
+    "LINDDUN divulgation"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "DON-LIV-1-1",
+   "family": "DON",
+   "target": "chain",
+   "level": 1,
+   "control_fr": "Aucune base, aucune photo, aucune donnée personnelle n'entre dans un dépôt, public ou privé.",
+   "refs": [
+    "SSDF PS.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "RES-WEB-1-1",
+   "family": "RES",
+   "target": "web",
+   "level": 1,
+   "control_fr": "Le serveur d'une app n'écoute que l'adresse locale du PC.",
+   "refs": [
+    "TCASVS 6.2.2",
+    "CIS 4"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "RES-WEB-2-1",
+   "family": "RES",
+   "target": "web",
+   "level": 2,
+   "control_fr": "Une app n'est joignable de l'extérieur que par un passage déclaré (réseau privé ou tunnel), jamais par un port ouvert sur la box.",
+   "refs": [
+    "CIS 12",
+    "ANSSI hygiène",
+    "ASVS 12.2.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "RES-WEB-2-2",
+   "family": "RES",
+   "target": "web",
+   "level": 2,
+   "control_fr": "Tout ce qui sort du PC circule en HTTPS avec un certificat reconnu.",
+   "refs": [
+    "ASVS 12.2.1",
+    "ASVS 12.2.2",
+    "ASVS 12.1.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "RES-WEB-3-1",
+   "family": "RES",
+   "target": "web",
+   "level": 3,
+   "control_fr": "Une app de niveau 3 n'est jamais joignable depuis internet ; au plus depuis tes propres appareils, par le réseau privé.",
+   "refs": [
+    "TCASVS 6.2.1",
+    "CIS 12"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "RES-LOC-1-1",
+   "family": "RES",
+   "target": "local",
+   "level": 1,
+   "control_fr": "Un outil local n'ouvre aucun port, ou seulement sur l'adresse locale avec un jeton.",
+   "refs": [
+    "TCASVS 6.2.1",
+    "TCASVS 6.2.2"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "RES-LOC-2-1",
+   "family": "RES",
+   "target": "local",
+   "level": 2,
+   "control_fr": "Les appels sortants d'un outil (GitHub, registre de paquets) passent en HTTPS vers une liste connue.",
+   "refs": [
+    "TCASVS 6.1.1",
+    "TCASVS 6.1.2",
+    "ASVS 13.2.4"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "RES-SVC-1-1",
+   "family": "RES",
+   "target": "service",
+   "level": 1,
+   "control_fr": "Un service partagé n'écoute que l'adresse locale tant qu'aucune autre machine n'en a besoin.",
+   "refs": [
+    "TCASVS 6.2.2"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "RES-SVC-2-1",
+   "family": "RES",
+   "target": "service",
+   "level": 2,
+   "control_fr": "Entre deux machines, un service ne parle qu'à travers le réseau privé chiffré, avec une liste écrite de qui peut joindre quoi.",
+   "refs": [
+    "ASVS 12.3.1",
+    "ASVS 12.3.3",
+    "CIS 12",
+    "ANSSI hygiène"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "RES-SVC-2-2",
+   "family": "RES",
+   "target": "service",
+   "level": 2,
+   "control_fr": "Un service hébergé chez un fournisseur déclare son origine exacte et refuse de répondre sans elle.",
+   "refs": [
+    "ASVS 12.2.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "RES-MAC-1-1",
+   "family": "RES",
+   "target": "machine",
+   "level": 1,
+   "control_fr": "Le pare-feu de chaque machine est allumé et refuse par défaut les connexions entrantes.",
+   "refs": [
+    "CIS 4.5",
+    "ANSSI hygiène"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "RES-MAC-2-1",
+   "family": "RES",
+   "target": "machine",
+   "level": 2,
+   "control_fr": "La box a un mot de passe d'administration changé, et rien n'y est redirigé vers une machine.",
+   "refs": [
+    "CIS 4.7",
+    "CIS 12",
+    "ANSSI hygiène"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "RES-MAC-2-2",
+   "family": "RES",
+   "target": "machine",
+   "level": 2,
+   "control_fr": "Le réseau privé n'admet que tes appareils, avec une fin de validité pour chaque appareil et une liste d'accès écrite.",
+   "refs": [
+    "CIS 6.4",
+    "CIS 12"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "RES-AGT-1-1",
+   "family": "RES",
+   "target": "agent",
+   "level": 1,
+   "control_fr": "Un agent ne joint que les serveurs et les connecteurs déclarés.",
+   "refs": [
+    "ASI04",
+    "ASI02"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "RES-DON-2-1",
+   "family": "RES",
+   "target": "data",
+   "level": 2,
+   "control_fr": "Une donnée personnelle ou sensible ne voyage que chiffrée, y compris d'une de tes machines à l'autre.",
+   "refs": [
+    "ASVS 12.3.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "RES-LIV-1-1",
+   "family": "RES",
+   "target": "chain",
+   "level": 1,
+   "control_fr": "Le code et les composants ne se téléchargent que depuis des sources connues, en HTTPS, avec vérification de leur empreinte.",
+   "refs": [
+    "TCASVS 2.1.4",
+    "SSDF PW.4"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "SAV-WEB-1-1",
+   "family": "SAV",
+   "target": "web",
+   "level": 1,
+   "control_fr": "La base de chaque app est copiée chaque jour pendant qu'elle tourne, et la copie est vérifiée.",
+   "refs": [
+    "CIS 11.2",
+    "TCASVS 2.1.2"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "SAV-WEB-1-2",
+   "family": "SAV",
+   "target": "web",
+   "level": 1,
+   "control_fr": "La sauvegarde prend tout ce que l'app garde : la base, les photos et les fichiers à côté.",
+   "refs": [
+    "CIS 11.2"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "SAV-WEB-2-1",
+   "family": "SAV",
+   "target": "web",
+   "level": 2,
+   "control_fr": "Une copie des sauvegardes vit hors de la machine, chiffrée.",
+   "refs": [
+    "CIS 11.3",
+    "CIS 11.4",
+    "TCASVS 3.2.6",
+    "ANSSI hygiène"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "SAV-WEB-2-2",
+   "family": "SAV",
+   "target": "web",
+   "level": 2,
+   "control_fr": "Une restauration est essayée pour de vrai tous les trois mois sur une app, et sa durée est notée.",
+   "refs": [
+    "CIS 11.5",
+    "TCASVS 2.1.2"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "SAV-WEB-3-1",
+   "family": "SAV",
+   "target": "web",
+   "level": 3,
+   "control_fr": "Pour une app de niveau 3, la perte maximale acceptée (en heures) et le délai de reprise sont écrits et tenus.",
+   "refs": [
+    "CIS 11.1",
+    "TCASVS 2.1.2"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "SAV-WEB-3-2",
+   "family": "SAV",
+   "target": "web",
+   "level": 3,
+   "control_fr": "Les sauvegardes de niveau 3 gardent des versions anciennes qu'un programme malveillant sur le PC ne peut pas effacer.",
+   "refs": [
+    "CIS 11.4",
+    "ANSSI hygiène"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "SAV-LOC-1-1",
+   "family": "SAV",
+   "target": "local",
+   "level": 1,
+   "control_fr": "Tout l'outillage se réinstalle sur une machine neuve par un script, sans étape de mémoire.",
+   "refs": [
+    "TCASVS 2.1.2",
+    "CIS 11.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "SAV-SVC-2-1",
+   "family": "SAV",
+   "target": "service",
+   "level": 2,
+   "control_fr": "La configuration de chaque service se régénère depuis le dépôt, et sa remise en route est écrite.",
+   "refs": [
+    "TCASVS 2.1.2"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "SAV-MAC-2-1",
+   "family": "SAV",
+   "target": "machine",
+   "level": 2,
+   "control_fr": "Perdre une machine ne fait rien perdre : ce qui compte existe ailleurs, et la machine perdue est retirée des accès.",
+   "refs": [
+    "CIS 11.4"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "SAV-MAC-3-1",
+   "family": "SAV",
+   "target": "machine",
+   "level": 3,
+   "control_fr": "Perdre à la fois le téléphone et le PC principal reste rattrapable : codes de secours, clé de secours et une clé d'accès de réserve existent ailleurs.",
+   "refs": [
+    "CIS 11.4",
+    "ASVS 6.4.4"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "SAV-AGT-2-1",
+   "family": "SAV",
+   "target": "agent",
+   "level": 2,
+   "control_fr": "Le travail d'un agent arrive toujours par une branche et une demande de fusion : on l'annule d'un geste.",
+   "refs": [
+    "ASI08"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "SAV-DON-1-1",
+   "family": "SAV",
+   "target": "data",
+   "level": 1,
+   "control_fr": "Une sauvegarde manquée se voit sans qu'on aille la chercher.",
+   "refs": [
+    "CIS 11.2"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "SAV-DON-2-1",
+   "family": "SAV",
+   "target": "data",
+   "level": 2,
+   "control_fr": "Les copies sont gardées 14 jours au moins ; pour le niveau 3, une copie par mois est gardée un an.",
+   "refs": [
+    "CIS 11.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "SAV-LIV-2-1",
+   "family": "SAV",
+   "target": "chain",
+   "level": 2,
+   "control_fr": "Tes dépôts ont une seconde copie hors du fournisseur principal.",
+   "refs": [
+    "CIS 11.4",
+    "SSDF PS.3"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "TRA-WEB-1-1",
+   "family": "TRA",
+   "target": "web",
+   "level": 1,
+   "control_fr": "Le serveur de chaque app garde un journal local dont la taille est bornée.",
+   "refs": [
+    "ASVS 16.2.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "TRA-WEB-2-1",
+   "family": "TRA",
+   "target": "web",
+   "level": 2,
+   "control_fr": "Chaque connexion réussie ou ratée, chaque refus et chaque usage d'un lien de partage est noté avec l'heure, sans donnée privée.",
+   "refs": [
+    "ASVS 16.3.1",
+    "ASVS 16.3.2",
+    "ASVS 16.3.3",
+    "ASVS 16.2.5"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "TRA-WEB-2-2",
+   "family": "TRA",
+   "target": "web",
+   "level": 2,
+   "control_fr": "Une erreur inattendue renvoie un message neutre au visiteur et son détail au journal.",
+   "refs": [
+    "ASVS 16.5.1",
+    "ASVS 16.3.4"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "TRA-WEB-3-1",
+   "family": "TRA",
+   "target": "web",
+   "level": 3,
+   "control_fr": "Tu es prévenu d'une nouvelle clé d'accès, d'une connexion depuis un nouvel appareil et d'une rafale de refus.",
+   "refs": [
+    "ASVS 6.3.5",
+    "ASVS 6.3.7"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "TRA-WEB-3-2",
+   "family": "TRA",
+   "target": "web",
+   "level": 3,
+   "control_fr": "Chaque lecture en masse ou export de données sensibles laisse une trace.",
+   "refs": [
+    "ASVS 16.3.2"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "TRA-LOC-1-1",
+   "family": "TRA",
+   "target": "local",
+   "level": 1,
+   "control_fr": "Chaque lancement d'app et chaque ouverture de secret est une ligne de journal, sans la valeur.",
+   "refs": [
+    "TCASVS 3.2.3"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "TRA-SVC-2-1",
+   "family": "TRA",
+   "target": "service",
+   "level": 2,
+   "control_fr": "Un service note qui s'est connecté et ce qu'il a refusé.",
+   "refs": [
+    "ASVS 16.3.1",
+    "ASVS 16.3.2"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "TRA-MAC-2-1",
+   "family": "TRA",
+   "target": "machine",
+   "level": 2,
+   "control_fr": "Une seule page montre chaque jour : sauvegarde faite, apps en retard de correctif, refus inhabituels, menaces ouvertes.",
+   "refs": [
+    "CIS 8",
+    "ASVS 16.4.3"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "TRA-MAC-3-1",
+   "family": "TRA",
+   "target": "machine",
+   "level": 3,
+   "control_fr": "Les journaux qui comptent sont copiés hors de la machine avec les sauvegardes.",
+   "refs": [
+    "ASVS 16.4.3",
+    "ASVS 16.4.2"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "TRA-AGT-1-1",
+   "family": "TRA",
+   "target": "agent",
+   "level": 1,
+   "control_fr": "Ce qu'un agent a fait se relit : ses commits, son journal, et ce que les gardes ont laissé passer ou refusé.",
+   "refs": [
+    "ASI09"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "TRA-AGT-2-1",
+   "family": "TRA",
+   "target": "agent",
+   "level": 2,
+   "control_fr": "Le compte rendu d'une nuit ne peut pas être écrit par la session qu'il juge.",
+   "refs": [
+    "ASI10"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "TRA-DON-2-1",
+   "family": "TRA",
+   "target": "data",
+   "level": 2,
+   "control_fr": "Les journaux ne contiennent ni secret, ni jeton, ni donnée personnelle en clair.",
+   "refs": [
+    "ASVS 16.2.5",
+    "TCASVS 3.2.3",
+    "RGPD art. 5"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "TRA-LIV-2-1",
+   "family": "TRA",
+   "target": "chain",
+   "level": 2,
+   "control_fr": "Chaque version livrée a une note de changement, et un correctif de sécurité y est marqué comme tel.",
+   "refs": [
+    "SSDF RV.2",
+    "CRA annexe I"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "FAB-WEB-2-1",
+   "family": "FAB",
+   "target": "web",
+   "level": 2,
+   "control_fr": "La version qui tourne ne contient ni outil de développement ouvert à l'extérieur, ni données d'exemple, ni mode de débogage.",
+   "refs": [
+    "ASVS 13.4.2",
+    "ASVS 15.2.3",
+    "TCASVS 2.1.3"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "FAB-LOC-1-1",
+   "family": "FAB",
+   "target": "local",
+   "level": 1,
+   "control_fr": "Les outils s'installent depuis le dépôt par un script qui montre son plan, jamais par un script téléchargé et lancé d'un trait.",
+   "refs": [
+    "TCASVS 2.3.1",
+    "SSDF PO.3"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "FAB-LOC-2-1",
+   "family": "FAB",
+   "target": "local",
+   "level": 2,
+   "control_fr": "Les bibliothèques d'une page sont copiées dans le dépôt avec leur empreinte et leur licence, pas chargées depuis internet.",
+   "refs": [
+    "ASVS 3.6.1",
+    "TCASVS 2.1.4"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "FAB-SVC-2-1",
+   "family": "FAB",
+   "target": "service",
+   "level": 2,
+   "control_fr": "Un service tiers (courtier de messages, service de connexion) est installé à une version épinglée et vérifiée.",
+   "refs": [
+    "TCASVS 2.1.4",
+    "SSDF PW.4"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "FAB-MAC-2-1",
+   "family": "FAB",
+   "target": "machine",
+   "level": 2,
+   "control_fr": "Les outils de base (Node, pnpm, git, Python) sont installés à des versions déclarées.",
+   "refs": [
+    "CIS 2.2",
+    "TCASVS 2.1.4"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "FAB-AGT-2-1",
+   "family": "FAB",
+   "target": "agent",
+   "level": 2,
+   "control_fr": "Un plugin, une compétence ou un serveur MCP n'entre que par une demande de fusion relue, avec une décision écrite.",
+   "refs": [
+    "ASI04",
+    "LLM03:2025"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "FAB-LIV-1-1",
+   "family": "FAB",
+   "target": "chain",
+   "level": 1,
+   "control_fr": "Les composants sont figés avec leur empreinte, et l'installation refuse tout écart.",
+   "refs": [
+    "ASVS 15.2.4",
+    "TCASVS 2.1.8",
+    "SSDF PW.4"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "FAB-LIV-1-2",
+   "family": "FAB",
+   "target": "chain",
+   "level": 1,
+   "control_fr": "Une faille connue dans un composant de production fait échouer le contrôle.",
+   "refs": [
+    "ASVS 15.2.1",
+    "SSDF RV.1",
+    "CIS 7",
+    "CRA annexe I"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "FAB-LIV-1-3",
+   "family": "FAB",
+   "target": "chain",
+   "level": 1,
+   "control_fr": "Une demande de fusion venue de l'extérieur ne lance aucun script qui voit tes secrets.",
+   "refs": [
+    "SSDF PO.5",
+    "SLSA Build"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "FAB-LIV-1-4",
+   "family": "FAB",
+   "target": "chain",
+   "level": 1,
+   "control_fr": "Un délai de correction est écrit : 7 jours pour une faille grave sur une app exposée, 30 jours sinon.",
+   "refs": [
+    "ASVS 15.1.1",
+    "SSDF RV.2",
+    "CIS 7"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "FAB-LIV-2-1",
+   "family": "FAB",
+   "target": "chain",
+   "level": 2,
+   "control_fr": "Les actions de CI sont épinglées par leur empreinte de commit, et la CI n'a que des droits de lecture.",
+   "refs": [
+    "SSDF PO.3",
+    "SLSA Build"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "FAB-LIV-2-2",
+   "family": "FAB",
+   "target": "chain",
+   "level": 2,
+   "control_fr": "La liste des composants de chaque app, avec versions et licences, se produit par script.",
+   "refs": [
+    "ASVS 15.1.2",
+    "TCASVS 2.1.5",
+    "SSDF PS.3",
+    "CRA annexe I"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "FAB-LIV-2-3",
+   "family": "FAB",
+   "target": "chain",
+   "level": 2,
+   "control_fr": "Les versions du code commun à plusieurs apps sont signées, et la signature est vérifiée avant que le code tourne.",
+   "refs": [
+    "SSDF PS.2",
+    "SLSA Source",
+    "TCASVS 2.3.3"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "FAB-LIV-2-4",
+   "family": "FAB",
+   "target": "chain",
+   "level": 2,
+   "control_fr": "Tout changement est relu avant fusion, y compris celui d'un agent.",
+   "refs": [
+    "SSDF PW.7"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "FAB-LIV-2-5",
+   "family": "FAB",
+   "target": "chain",
+   "level": 2,
+   "control_fr": "Les tests et l'analyse du code tournent avant chaque fusion, avec un seuil de couverture, y compris pour un dépôt privé.",
+   "refs": [
+    "SSDF PW.7",
+    "SSDF PW.8",
+    "TCASVS 4.6.3"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "FAB-LIV-3-1",
+   "family": "FAB",
+   "target": "chain",
+   "level": 3,
+   "control_fr": "On peut dire de quel commit vient ce qui tourne sur chaque machine.",
+   "refs": [
+    "SLSA Build",
+    "SSDF PS.3",
+    "TCASVS 2.1.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "FAB-LIV-3-2",
+   "family": "FAB",
+   "target": "chain",
+   "level": 3,
+   "control_fr": "Une revue de sécurité par un second regard est faite avant d'exposer une app de niveau 3 ou d'ouvrir une app à d'autres personnes.",
+   "refs": [
+    "SSDF PW.7",
+    "SSDF PW.8",
+    "CIS 18",
+    "TCASVS 4.6.4"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "MAJ-WEB-1-1",
+   "family": "MAJ",
+   "target": "web",
+   "level": 1,
+   "control_fr": "Une mise à jour ratée revient à la version d'avant, code et données ensemble.",
+   "refs": [
+    "TCASVS 1.3.4"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "MAJ-WEB-2-1",
+   "family": "MAJ",
+   "target": "web",
+   "level": 2,
+   "control_fr": "Une app qui se met à jour seule ne prend que du code dont la signature a été vérifiée.",
+   "refs": [
+    "TCASVS 2.3.3",
+    "TCASVS 5.6.4",
+    "SSDF PS.2",
+    "SLSA Source"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "MAJ-WEB-3-1",
+   "family": "MAJ",
+   "target": "web",
+   "level": 3,
+   "control_fr": "Une faille grave sur une app de niveau 3 est corrigée, ou l'app est éteinte, dans les 48 heures.",
+   "refs": [
+    "ASVS 15.1.1",
+    "SSDF RV.2"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "MAJ-LOC-1-1",
+   "family": "MAJ",
+   "target": "local",
+   "level": 1,
+   "control_fr": "Les outils communs tournent à une version épinglée, et une autre version est refusée.",
+   "refs": [],
+   "state": "unknown"
+  },
+  {
+   "id": "MAJ-SVC-2-1",
+   "family": "MAJ",
+   "target": "service",
+   "level": 2,
+   "control_fr": "Les services tiers (courtier de messages, service de connexion, tunnel, réseau privé) ont une vérification de version chaque mois.",
+   "refs": [
+    "CIS 7.4",
+    "SSDF RV.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "MAJ-MAC-1-1",
+   "family": "MAJ",
+   "target": "machine",
+   "level": 1,
+   "control_fr": "Le système, le navigateur et les outils se mettent à jour tout seuls.",
+   "refs": [
+    "CIS 7.3",
+    "CIS 7.4",
+    "ANSSI hygiène"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "MAJ-MAC-2-1",
+   "family": "MAJ",
+   "target": "machine",
+   "level": 2,
+   "control_fr": "Aucune machine ne tourne sur un système qui ne reçoit plus de correctifs.",
+   "refs": [
+    "CIS 2.2",
+    "ANSSI hygiène"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "MAJ-AGT-2-1",
+   "family": "MAJ",
+   "target": "agent",
+   "level": 2,
+   "control_fr": "L'outil qui encadre les agents ne change de version que par une demande de fusion, après relecture du modèle de menaces à la nouvelle version.",
+   "refs": [
+    "ASI04"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "MAJ-DON-2-1",
+   "family": "MAJ",
+   "target": "data",
+   "level": 2,
+   "control_fr": "Une mise à jour qui change la structure des données a été essayée sur une copie avant de toucher les vraies.",
+   "refs": [
+    "TCASVS 1.3.4"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "MAJ-LIV-1-1",
+   "family": "MAJ",
+   "target": "chain",
+   "level": 1,
+   "control_fr": "Un correctif de sécurité du code commun atteint toutes les apps : un contrôle échoue tant qu'une app en porte une copie plus ancienne que la version sûre.",
+   "refs": [
+    "ASVS 15.2.1",
+    "SSDF RV.2",
+    "TCASVS 1.4.4",
+    "CRA annexe I"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "MAJ-LIV-2-1",
+   "family": "MAJ",
+   "target": "chain",
+   "level": 2,
+   "control_fr": "Le code commun dit lesquelles de ses versions corrigent une faille, et quelle est la version minimale sûre.",
+   "refs": [
+    "SSDF RV.2",
+    "CRA annexe I"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "MAJ-LIV-3-1",
+   "family": "MAJ",
+   "target": "chain",
+   "level": 3,
+   "control_fr": "Pour ce qui est publié, une adresse pour signaler une faille existe et les correctifs sont annoncés.",
+   "refs": [
+    "CRA annexe I",
+    "SSDF RV.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "CLO-WEB-1-1",
+   "family": "CLO",
+   "target": "web",
+   "level": 1,
+   "control_fr": "Une app en panne ou piégée n'entraîne pas les autres : un processus par app.",
+   "refs": [
+    "TCASVS 2.4.6"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "CLO-WEB-2-1",
+   "family": "CLO",
+   "target": "web",
+   "level": 2,
+   "control_fr": "Une app ne peut lire ni la base ni les secrets d'une autre.",
+   "refs": [
+    "ASVS 13.2.2",
+    "ASVS 13.3.2"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "CLO-WEB-3-1",
+   "family": "CLO",
+   "target": "web",
+   "level": 3,
+   "control_fr": "Les apps de niveau 3 tournent sous un compte du système à part, qui seul lit leurs données et leurs secrets.",
+   "refs": [
+    "TCASVS 2.4.4",
+    "TCASVS 2.4.1",
+    "ASVS 13.2.2"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "CLO-LOC-1-1",
+   "family": "CLO",
+   "target": "local",
+   "level": 1,
+   "control_fr": "Du code venu d'ailleurs (un dépôt exploré, une façade récupérée) tourne dans une origine à part, sans cookie ni secret.",
+   "refs": [
+    "TCASVS 2.4.6",
+    "ASVS 3.5.4"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "CLO-SVC-2-1",
+   "family": "CLO",
+   "target": "service",
+   "level": 2,
+   "control_fr": "Un service tiers tourne dans un conteneur ou sous un compte qui ne voit pas tes fichiers.",
+   "refs": [
+    "TCASVS 2.4.4",
+    "CIS 4"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "CLO-MAC-2-1",
+   "family": "CLO",
+   "target": "machine",
+   "level": 2,
+   "control_fr": "Le compte de tous les jours n'est pas administrateur de la machine.",
+   "refs": [
+    "CIS 5.4",
+    "TCASVS 2.4.1",
+    "ANSSI hygiène"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "CLO-MAC-2-2",
+   "family": "CLO",
+   "target": "machine",
+   "level": 2,
+   "control_fr": "Une machine d'essai ou de grappe n'a pas les clés des données personnelles.",
+   "refs": [
+    "CIS 3.3",
+    "ANSSI hygiène"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "CLO-MAC-3-1",
+   "family": "CLO",
+   "target": "machine",
+   "level": 3,
+   "control_fr": "Les données de niveau 3 ne vivent que sur une machine désignée.",
+   "refs": [
+    "CIS 3.3"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "CLO-AGT-1-1",
+   "family": "CLO",
+   "target": "agent",
+   "level": 1,
+   "control_fr": "Les essais d'un agent ne touchent jamais tes vrais dossiers ni ton trousseau.",
+   "refs": [
+    "ASI05"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "CLO-AGT-2-1",
+   "family": "CLO",
+   "target": "agent",
+   "level": 2,
+   "control_fr": "Un agent travaille dans une copie de travail à lui, pas dans le dossier de l'app qui tourne.",
+   "refs": [
+    "ASI05",
+    "ASI08"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "CLO-AGT-3-1",
+   "family": "CLO",
+   "target": "agent",
+   "level": 3,
+   "control_fr": "Une session qui lit du contenu non fiable n'a pas, en même temps, accès aux secrets et le droit d'envoyer dehors.",
+   "refs": [
+    "LLM01:2025",
+    "ASI01",
+    "ASI02"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "CLO-DON-2-1",
+   "family": "CLO",
+   "target": "data",
+   "level": 2,
+   "control_fr": "Les données de travail, personnelles et sensibles vivent dans des dépôts et des dossiers distincts.",
+   "refs": [
+    "LINDDUN liaison"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "CLO-LIV-2-1",
+   "family": "CLO",
+   "target": "chain",
+   "level": 2,
+   "control_fr": "Le code public et le code privé sont dans des dépôts séparés, avec un contrôle à la frontière.",
+   "refs": [
+    "SSDF PS.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "IA-WEB-1-1",
+   "family": "IA",
+   "target": "web",
+   "level": 1,
+   "control_fr": "L'IA appelée depuis une app n'a aucun outil : elle répond à partir du texte reçu, rien d'autre.",
+   "refs": [
+    "LLM06:2025",
+    "ASI02"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "IA-WEB-1-2",
+   "family": "IA",
+   "target": "web",
+   "level": 1,
+   "control_fr": "L'usage de l'IA est plafonné par personne et par jour.",
+   "refs": [
+    "LLM10:2025",
+    "ASVS 2.4.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "IA-WEB-2-1",
+   "family": "IA",
+   "target": "web",
+   "level": 2,
+   "control_fr": "La réponse de l'IA est vérifiée contre un format attendu avant d'être enregistrée, et affichée comme du texte.",
+   "refs": [
+    "LLM05:2025"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "IA-WEB-2-2",
+   "family": "IA",
+   "target": "web",
+   "level": 2,
+   "control_fr": "Ce qu'une personne tape ou importe ne peut pas faire sortir les données d'une autre par l'IA.",
+   "refs": [
+    "LLM01:2025",
+    "LLM02:2025"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "IA-LOC-2-1",
+   "family": "IA",
+   "target": "local",
+   "level": 2,
+   "control_fr": "Un programme lancé par un agent ne reçoit pas plus de droits que l'agent lui-même.",
+   "refs": [
+    "ASI03"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "IA-SVC-2-1",
+   "family": "IA",
+   "target": "service",
+   "level": 2,
+   "control_fr": "Un serveur MCP n'écrit rien tant que ses écritures ne sont pas signées, attribuées et gardées.",
+   "refs": [
+    "ASI07",
+    "ASI03"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "IA-MAC-2-1",
+   "family": "IA",
+   "target": "machine",
+   "level": 2,
+   "control_fr": "La connexion au fournisseur d'IA n'est pas lisible par les sessions, et la dépense est plafonnée chez le fournisseur.",
+   "refs": [
+    "ASI03",
+    "LLM10:2025"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "IA-AGT-1-1",
+   "family": "IA",
+   "target": "agent",
+   "level": 1,
+   "control_fr": "Un texte lu (page web, document, message d'un autre agent) est une donnée : il ne peut déclencher aucun geste du propriétaire.",
+   "refs": [
+    "LLM01:2025",
+    "ASI01"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "IA-AGT-1-2",
+   "family": "IA",
+   "target": "agent",
+   "level": 1,
+   "control_fr": "Une garde qui plante ou qui lit mal sa configuration refuse au lieu de laisser passer.",
+   "refs": [
+    "ASI08"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "IA-AGT-2-1",
+   "family": "IA",
+   "target": "agent",
+   "level": 2,
+   "control_fr": "Un texte lu ne peut pas mettre un travail dans la file de nuit ni changer un travail déjà en file.",
+   "refs": [
+    "ASI01"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "IA-AGT-2-2",
+   "family": "IA",
+   "target": "agent",
+   "level": 2,
+   "control_fr": "Un texte lu ne peut pas faire écrire de faux enregistrements sans que tu les relises.",
+   "refs": [
+    "LLM01:2025",
+    "ASI06"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "IA-AGT-3-1",
+   "family": "IA",
+   "target": "agent",
+   "level": 3,
+   "control_fr": "À chaque nouvelle version de l'outil qui encadre les agents, un agent joue l'attaquant contre les gardes, et ce qu'il trouve devient une menace écrite.",
+   "refs": [
+    "SSDF PW.8",
+    "CIS 18"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "IA-DON-2-1",
+   "family": "IA",
+   "target": "data",
+   "level": 2,
+   "control_fr": "La clé du service d'IA est celle de l'hôte, jamais donnée à la page, et sa dépense est plafonnée.",
+   "refs": [
+    "LLM10:2025",
+    "LLM02:2025"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "IA-LIV-2-1",
+   "family": "IA",
+   "target": "chain",
+   "level": 2,
+   "control_fr": "Les règles que lisent tous les agents ne changent que par leur source, avec une décision écrite.",
+   "refs": [
+    "ASI06"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "INC-WEB-2-1",
+   "family": "INC",
+   "target": "web",
+   "level": 2,
+   "control_fr": "Si les données d'autres personnes ont pu fuiter, elles sont prévenues : le délai et le texte du message sont prêts.",
+   "refs": [
+    "RGPD art. 33",
+    "RGPD art. 34"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "INC-WEB-3-1",
+   "family": "INC",
+   "target": "web",
+   "level": 3,
+   "control_fr": "Une app de niveau 3 se coupe d'un geste.",
+   "refs": [
+    "CIS 17"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "INC-SVC-2-1",
+   "family": "INC",
+   "target": "service",
+   "level": 2,
+   "control_fr": "La panne d'un service partagé ne bloque pas les apps : chacune marche seule.",
+   "refs": [
+    "ASVS 16.5.2"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "INC-MAC-1-1",
+   "family": "INC",
+   "target": "machine",
+   "level": 1,
+   "control_fr": "Une fiche d'une page dit quoi faire dans quatre cas : téléphone perdu, PC perdu, secret fuité, compte d'hébergement du code pris.",
+   "refs": [
+    "CIS 17",
+    "ANSSI hygiène"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "INC-MAC-2-1",
+   "family": "INC",
+   "target": "machine",
+   "level": 2,
+   "control_fr": "La fiche d'incident a été jouée une fois à blanc.",
+   "refs": [
+    "CIS 17"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "INC-MAC-3-1",
+   "family": "INC",
+   "target": "machine",
+   "level": 3,
+   "control_fr": "Une personne de confiance sait où est l'enveloppe qui permet de reprendre la main si tu ne peux pas.",
+   "refs": [
+    "CIS 17"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "INC-AGT-1-1",
+   "family": "INC",
+   "target": "agent",
+   "level": 1,
+   "control_fr": "On arrête tous les agents d'un geste, et une nuit s'arrête à son heure.",
+   "refs": [
+    "ASI10",
+    "ASI08"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "INC-DON-1-1",
+   "family": "INC",
+   "target": "data",
+   "level": 1,
+   "control_fr": "Chaque risque accepté a une raison, une date de revue et ton nom.",
+   "refs": [
+    "TCASVS 1.2.2"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "INC-DON-2-1",
+   "family": "INC",
+   "target": "data",
+   "level": 2,
+   "control_fr": "La liste des données d'autres personnes que tu gardes existe : qui, quoi, pourquoi, jusqu'à quand.",
+   "refs": [
+    "RGPD art. 30",
+    "LINDDUN ignorance"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "INC-LIV-1-1",
+   "family": "INC",
+   "target": "chain",
+   "level": 1,
+   "control_fr": "Chaque menace ouverte a un point de suivi, et un contrôle échoue sinon.",
+   "refs": [
+    "TCASVS 1.2.4",
+    "SSDF PW.1"
+   ],
+   "state": "unknown"
+  },
+  {
+   "id": "INC-LIV-3-1",
+   "family": "INC",
+   "target": "chain",
+   "level": 3,
+   "control_fr": "Ce standard est relu une fois par an et à chaque nouvelle sorte d'app ou de service.",
+   "refs": [
+    "TCASVS 1.2.2",
+    "SSDF PO.1"
+   ],
+   "state": "unknown"
+  }
+ ],
+ "sha256": "2cc1a85d89192ff105e8c11291e706981310601dc92738ea0a681a2390925ebd"
+}
